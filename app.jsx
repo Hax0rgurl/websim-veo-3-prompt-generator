@@ -93,29 +93,72 @@ const initialTemplates = {
     name: "Liminal Spaces",
     template_data: {
       "character_name": null,
-      "character_profile": { "age": null, "appearance": "nondescript wanderer", "clothing": null, "state": "lost in transition", "memories": "fading" },
+      "character_profile": {
+        "presence": "absent - only traces remain",
+        "evidence": "footprints in dust, abandoned belongings, time distortion",
+        "state": "the space itself is the subject"
+      },
       "global_style": {
-        "camera": "VHS handheld, security cam aesthetic",
-        "color_grade": "washed out, fluorescent greens, sickly yellows",
-        "lighting": "overhead fluorescents, flickering, harsh shadows",
-        "outfit": "casual attire, slightly outdated",
+        "camera": "security cam, CCTV static, VHS tracking errors",
+        "color_grade": "washed out, fluorescent greens, sickly yellows, monochrome decay",
+        "lighting": "overhead fluorescents, flickering, harsh shadows, emergency exit signs",
+        "outfit": "empty spaces, abandoned clothing racks, forgotten uniforms",
         "max_clip_duration_sec": 12,
         "aspect_ratio": "4:3",
-        "mouth_shape_intensity": 0.3,
-        "eye_contact_ratio": 0.2,
-        "audio_defaults": { "format": "wav", "sample_rate_hz": 44100, "channels": 2, "style": "ambient drone, 60 BPM, distant hums, flickering lights" }
+        "mouth_shape_intensity": 0,
+        "eye_contact_ratio": 0,
+        "audio_defaults": {
+          "format": "wav",
+          "sample_rate_hz": 44100,
+          "channels": 2,
+          "style": "ambient drone, 60 BPM, distant hums, fluorescent buzz, silence between sounds"
+        }
       },
       "clips": [{
         "id": null,
-        "shot": { "composition": "security camera angle, wide shot", "camera_motion": "static, occasional glitch", "frame_rate": "30 fps", "vhs_distortion": 0.8 },
-        "subject": { "description": null, "movement": "unsettling, uncanny" },
-        "scene": { "location": null, "level": null, "features": ["yellow walls", "wet carpet", "buzzing lights"], "exit_signs": "non-functional" },
-        "visual_details": { "atmosphere": "oppressive silence", "anomalies": null, "geometry": "impossible" },
-        "cinematography": { "lighting": "fluorescent flicker, pools of darkness", "tone": "unsettling, nostalgic horror" },
-        "audio_track": { "description": "distant humming, fluorescent buzz, footsteps echo", "emotion": "isolation, dread", "wave_download_url": null, "youtube_reference": null, "audio_base64": null },
-        "color_palette": "muddy yellows, sickly greens, off-white",
-        "dialogue": { "character": null, "line": "[whispers] I need to find the exit...", "subtitles": false },
-        "performance": { "mouth_shape_intensity": 0.3, "eye_contact_ratio": 0.2 },
+        "shot": {
+          "composition": "security camera angle, wide establishing shot",
+          "camera_motion": "static, occasional glitch, VHS tracking errors",
+          "frame_rate": "30 fps",
+          "vhs_distortion": 0.9
+        },
+        "subject": {
+          "description": "empty liminal space - no people present",
+          "movement": "stillness disturbed only by flickering lights and time",
+          "evidence": "scuffed floors, overturned chairs, abandoned coffee cups"
+        },
+        "scene": {
+          "location": null,
+          "level": null,
+          "features": ["yellowed walls", "wet carpet stains", "buzzing lights", "exit signs with dead bulbs"],
+          "exit_signs": "non-functional, some missing letters",
+          "atmosphere": "oppressive silence, fluorescent hum, impossible geometry"
+        },
+        "visual_details": {
+          "atmosphere": "oppressive silence, time loops, spatial anomalies",
+          "anomalies": "repeating patterns, impossible architecture, doors that lead nowhere",
+          "geometry": "non-Euclidean, endless corridors, identical rooms",
+          "decay": "peeling paint, water damage, rust stains"
+        },
+        "cinematography": {
+          "lighting": "fluorescent flicker, pools of darkness, emergency lighting",
+          "tone": "unsettling, nostalgic horror, existential dread"
+        },
+        "audio_track": {
+          "description": "distant humming, fluorescent buzz, footsteps echo (but no source), tape hiss",
+          "emotion": "isolation, dread, the weight of empty spaces",
+          "ambience": "air conditioning drones, faraway dripping, static crackle"
+        },
+        "color_palette": "muddy yellows, sickly greens, off-white, institutional beige",
+        "dialogue": {
+          "character": null,
+          "line": "[silence - only the hum of forgotten places]",
+          "subtitles": false
+        },
+        "performance": {
+          "mouth_shape_intensity": 0,
+          "eye_contact_ratio": 0
+        },
         "duration_sec": 12,
         "aspect_ratio": "4:3"
       }]
@@ -516,10 +559,16 @@ const initialInspirationsByType = {
     "Crystal caves with ancient runes"
   ],
   liminality: [
-    "Endless office corridors with buzzing lights",
-    "Abandoned mall with escalators to nowhere",
-    "Empty swimming pool with broken tiles",
-    "Parking garage that loops forever"
+    "Endless fluorescent corridors with flickering lights and wet carpet",
+    "Abandoned office building with identical empty cubicles",
+    "Empty school hallway with lockers slightly ajar",
+    "Basement parking garage where the lights buzz but no cars ever arrive",
+    "Hotel corridor that stretches longer than the building should allow",
+    "Empty shopping mall with muzak still playing to no one",
+    "Airport terminal gate with no planes and no people",
+    "Underground subway platform where the next train never comes",
+    "Office building lobby with dead plants and outdated magazines",
+    "Medical facility waiting room with chairs facing impossible directions"
   ],
   cars: [
     "Midnight Tokyo drift scene",
@@ -762,7 +811,7 @@ Rules:
       color: "#00f5ff"
     }, children: "Loading templates..." }, void 0, false, {
       fileName: "<stdin>",
-      lineNumber: 721,
+      lineNumber: 782,
       columnNumber: 13
     }, this);
   }
@@ -770,24 +819,24 @@ Rules:
     /* @__PURE__ */ jsxDEV("header", { className: "header", children: [
       /* @__PURE__ */ jsxDEV("h1", { className: "glitch", "data-text": "VEO-3 PROMPT GENERATOR", children: "VEO-3 PROMPT GENERATOR" }, void 0, false, {
         fileName: "<stdin>",
-        lineNumber: 738,
+        lineNumber: 799,
         columnNumber: 17
       }, this),
       /* @__PURE__ */ jsxDEV("p", { className: "subtitle", children: "AI-powered prompt generation with vaporwave aesthetics" }, void 0, false, {
         fileName: "<stdin>",
-        lineNumber: 739,
+        lineNumber: 800,
         columnNumber: 17
       }, this)
     ] }, void 0, true, {
       fileName: "<stdin>",
-      lineNumber: 737,
+      lineNumber: 798,
       columnNumber: 13
     }, this),
     /* @__PURE__ */ jsxDEV("div", { className: "main-content", children: [
       /* @__PURE__ */ jsxDEV("div", { className: "template-selector", children: [
         /* @__PURE__ */ jsxDEV("h2", { children: "Select Template" }, void 0, false, {
           fileName: "<stdin>",
-          lineNumber: 744,
+          lineNumber: 805,
           columnNumber: 21
         }, this),
         /* @__PURE__ */ jsxDEV("div", { className: "template-grid", children: templatesData?.map((template) => /* @__PURE__ */ jsxDEV(
@@ -808,12 +857,12 @@ Rules:
                 template.id === "enhanced_drama" && "\u{1F3AC}"
               ] }, void 0, true, {
                 fileName: "<stdin>",
-                lineNumber: 752,
+                lineNumber: 813,
                 columnNumber: 33
               }, this),
               /* @__PURE__ */ jsxDEV("span", { children: template.name }, void 0, false, {
                 fileName: "<stdin>",
-                lineNumber: 763,
+                lineNumber: 824,
                 columnNumber: 33
               }, this)
             ]
@@ -822,18 +871,18 @@ Rules:
           true,
           {
             fileName: "<stdin>",
-            lineNumber: 747,
+            lineNumber: 808,
             columnNumber: 29
           },
           this
         )) }, void 0, false, {
           fileName: "<stdin>",
-          lineNumber: 745,
+          lineNumber: 806,
           columnNumber: 21
         }, this)
       ] }, void 0, true, {
         fileName: "<stdin>",
-        lineNumber: 743,
+        lineNumber: 804,
         columnNumber: 17
       }, this),
       /* @__PURE__ */ jsxDEV("div", { className: "generator-panel", children: [
@@ -842,12 +891,12 @@ Rules:
             "Your Idea ",
             /* @__PURE__ */ jsxDEV("span", { className: "neon", children: "\u2728" }, void 0, false, {
               fileName: "<stdin>",
-              lineNumber: 771,
+              lineNumber: 832,
               columnNumber: 39
             }, this)
           ] }, void 0, true, {
             fileName: "<stdin>",
-            lineNumber: 771,
+            lineNumber: 832,
             columnNumber: 25
           }, this),
           /* @__PURE__ */ jsxDEV(
@@ -863,7 +912,7 @@ Rules:
             false,
             {
               fileName: "<stdin>",
-              lineNumber: 772,
+              lineNumber: 833,
               columnNumber: 25
             },
             this
@@ -877,7 +926,7 @@ Rules:
               disabled: isGenerating,
               children: /* @__PURE__ */ jsxDEV("span", { children: isGenerating ? "GENERATING..." : "GENERATE PROMPT" }, void 0, false, {
                 fileName: "<stdin>",
-                lineNumber: 785,
+                lineNumber: 846,
                 columnNumber: 29
               }, this)
             },
@@ -885,23 +934,23 @@ Rules:
             false,
             {
               fileName: "<stdin>",
-              lineNumber: 779,
+              lineNumber: 840,
               columnNumber: 25
             },
             this
           ),
           /* @__PURE__ */ jsxDEV("button", { id: "inspireBtn", className: "inspire-btn", onClick: inspireMe, children: /* @__PURE__ */ jsxDEV("span", { children: "\u{1F3B2} AI INSPIRE" }, void 0, false, {
             fileName: "<stdin>",
-            lineNumber: 788,
+            lineNumber: 849,
             columnNumber: 29
           }, this) }, void 0, false, {
             fileName: "<stdin>",
-            lineNumber: 787,
+            lineNumber: 848,
             columnNumber: 25
           }, this)
         ] }, void 0, true, {
           fileName: "<stdin>",
-          lineNumber: 770,
+          lineNumber: 831,
           columnNumber: 21
         }, this),
         /* @__PURE__ */ jsxDEV("div", { className: "output-section", children: [
@@ -909,37 +958,37 @@ Rules:
             "AI Generated Prompt ",
             /* @__PURE__ */ jsxDEV("span", { className: "neon", children: "\u{1F4CB}" }, void 0, false, {
               fileName: "<stdin>",
-              lineNumber: 793,
+              lineNumber: 854,
               columnNumber: 49
             }, this)
           ] }, void 0, true, {
             fileName: "<stdin>",
-            lineNumber: 793,
+            lineNumber: 854,
             columnNumber: 25
           }, this),
           /* @__PURE__ */ jsxDEV("div", { className: "output-container", children: [
             /* @__PURE__ */ jsxDEV("pre", { id: "outputPrompt", children: isGenerating ? "Creating your unique prompt..." : outputPromptText }, void 0, false, {
               fileName: "<stdin>",
-              lineNumber: 795,
+              lineNumber: 856,
               columnNumber: 29
             }, this),
             showCopyBtn && /* @__PURE__ */ jsxDEV("button", { id: "copyBtn", className: "copy-btn", onClick: copyToClipboard, children: /* @__PURE__ */ jsxDEV("span", { children: "COPY TO CLIPBOARD" }, void 0, false, {
               fileName: "<stdin>",
-              lineNumber: 800,
+              lineNumber: 861,
               columnNumber: 37
             }, this) }, void 0, false, {
               fileName: "<stdin>",
-              lineNumber: 799,
+              lineNumber: 860,
               columnNumber: 33
             }, this)
           ] }, void 0, true, {
             fileName: "<stdin>",
-            lineNumber: 794,
+            lineNumber: 855,
             columnNumber: 25
           }, this)
         ] }, void 0, true, {
           fileName: "<stdin>",
-          lineNumber: 792,
+          lineNumber: 853,
           columnNumber: 21
         }, this),
         /* @__PURE__ */ jsxDEV("div", { className: "input-section", style: { marginTop: "2rem" }, children: [
@@ -947,12 +996,12 @@ Rules:
             "Add New Inspiration ",
             /* @__PURE__ */ jsxDEV("span", { className: "neon", children: "\u{1F4A1}" }, void 0, false, {
               fileName: "<stdin>",
-              lineNumber: 808,
+              lineNumber: 869,
               columnNumber: 49
             }, this)
           ] }, void 0, true, {
             fileName: "<stdin>",
-            lineNumber: 808,
+            lineNumber: 869,
             columnNumber: 25
           }, this),
           /* @__PURE__ */ jsxDEV(
@@ -967,53 +1016,53 @@ Rules:
             false,
             {
               fileName: "<stdin>",
-              lineNumber: 809,
+              lineNumber: 870,
               columnNumber: 25
             },
             this
           ),
           /* @__PURE__ */ jsxDEV("button", { className: "neon-btn", style: { background: "linear-gradient(45deg, #00f5ff, #8b00ff)" }, onClick: addInspiration, children: /* @__PURE__ */ jsxDEV("span", { children: "ADD INSPIRATION" }, void 0, false, {
             fileName: "<stdin>",
-            lineNumber: 816,
+            lineNumber: 877,
             columnNumber: 29
           }, this) }, void 0, false, {
             fileName: "<stdin>",
-            lineNumber: 815,
+            lineNumber: 876,
             columnNumber: 25
           }, this)
         ] }, void 0, true, {
           fileName: "<stdin>",
-          lineNumber: 807,
+          lineNumber: 868,
           columnNumber: 21
         }, this)
       ] }, void 0, true, {
         fileName: "<stdin>",
-        lineNumber: 769,
+        lineNumber: 830,
         columnNumber: 17
       }, this)
     ] }, void 0, true, {
       fileName: "<stdin>",
-      lineNumber: 742,
+      lineNumber: 803,
       columnNumber: 13
     }, this),
     /* @__PURE__ */ jsxDEV("div", { className: "footer", children: /* @__PURE__ */ jsxDEV("p", { children: "Powered by AI magic and vaporwave dreams \u2728" }, void 0, false, {
       fileName: "<stdin>",
-      lineNumber: 823,
+      lineNumber: 884,
       columnNumber: 17
     }, this) }, void 0, false, {
       fileName: "<stdin>",
-      lineNumber: 822,
+      lineNumber: 883,
       columnNumber: 13
     }, this)
   ] }, void 0, true, {
     fileName: "<stdin>",
-    lineNumber: 736,
+    lineNumber: 797,
     columnNumber: 9
   }, this);
 }
 const root = createRoot(document.getElementById("root"));
 root.render(/* @__PURE__ */ jsxDEV(App, {}, void 0, false, {
   fileName: "<stdin>",
-  lineNumber: 830,
+  lineNumber: 891,
   columnNumber: 13
 }));
