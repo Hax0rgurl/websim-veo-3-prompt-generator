@@ -3,27 +3,6 @@ import React, { useState, useEffect, useCallback } from "react";
 import { createRoot } from "react-dom/client";
 import { WebsimSocket, useQuery } from "@websim/use-query";
 const room = new WebsimSocket();
-const cyrb53 = (str, seed = 0) => {
-  let h1 = 3735928559 ^ seed, h2 = 1103547991 ^ seed;
-  for (let i = 0, ch; i < str.length; i++) {
-    ch = str.charCodeAt(i);
-    h1 = Math.imul(h1 ^ ch, 2654435761);
-    h2 = Math.imul(h2 ^ ch, 1597334677);
-  }
-  h1 = Math.imul(h1 ^ h1 >>> 16, 2246822507);
-  h2 = Math.imul(h2 ^ h2 >>> 13, 3266489909);
-  return 4294967296 * (2097151 & h2) + (h1 >>> 0);
-};
-const mulberry32 = (seed) => {
-  let a = seed;
-  return () => {
-    a |= 0;
-    a = a + 1831565813 | 0;
-    let t = Math.imul(a ^ a >>> 15, 1 | a);
-    t = t + Math.imul(t ^ t >>> 7, 61 | t) | 0;
-    return ((t ^ t >>> 14) >>> 0) / 4294967296;
-  };
-};
 const initialTemplates = {
   rap: {
     name: "Rap Vibes",
@@ -585,6 +564,7 @@ function App() {
   const [outputPromptText, setOutputPromptText] = useState("Click generate to create your VEO-3 prompt...");
   const [showCopyBtn, setShowCopyBtn] = useState(false);
   const [newInspirationText, setNewInspirationText] = useState("");
+  const [isGenerating, setIsGenerating] = useState(false);
   const { data: templatesData, loading: templatesLoading } = useQuery(room.collection("template_v1"));
   const { data: inspirationsData, loading: inspirationsLoading } = useQuery(
     room.collection("inspiration_v1").filter({ template_type: currentTemplateType })
@@ -619,7 +599,7 @@ function App() {
     populateInitialData();
   }, []);
   const currentTemplate = templatesData?.find((t) => t.id === currentTemplateType);
-  const generatePrompt = useCallback(() => {
+  const generatePrompt = useCallback(async () => {
     if (!ideaInput.trim()) {
       alert("Please enter an idea first!");
       return;
@@ -628,95 +608,69 @@ function App() {
       setOutputPromptText("Loading template...");
       return;
     }
-    const template = currentTemplate.template_data;
-    const filledPrompt = fillTemplate(template, ideaInput, currentTemplateType);
-    setOutputPromptText(JSON.stringify(filledPrompt, null, 2));
-    setShowCopyBtn(true);
-    const outputContainer = document.querySelector(".output-container");
-    if (outputContainer) {
-      outputContainer.style.boxShadow = "0 0 30px rgba(255, 149, 0, 0.5)";
-      setTimeout(() => {
-        outputContainer.style.boxShadow = "";
-      }, 1e3);
+    setIsGenerating(true);
+    setOutputPromptText("Generating your unique VEO-3 prompt...");
+    try {
+      const template = currentTemplate.template_data;
+      const prompt = await generateAIEnhancedPrompt(template, ideaInput, currentTemplateType);
+      setOutputPromptText(JSON.stringify(prompt, null, 2));
+      setShowCopyBtn(true);
+      const outputContainer = document.querySelector(".output-container");
+      if (outputContainer) {
+        outputContainer.style.boxShadow = "0 0 30px rgba(255, 149, 0, 0.5)";
+        setTimeout(() => {
+          outputContainer.style.boxShadow = "";
+        }, 1e3);
+      }
+    } catch (error) {
+      console.error("Error generating prompt:", error);
+      setOutputPromptText("Error generating prompt. Please try again.");
+    } finally {
+      setIsGenerating(false);
     }
   }, [ideaInput, currentTemplate, currentTemplateType]);
-  const fillTemplate = useCallback((template, idea, templateType) => {
-    const filled = JSON.parse(JSON.stringify(template));
-    const ideaSeed = cyrb53(idea + templateType);
-    const rand = mulberry32(ideaSeed);
-    switch (templateType) {
-      case "rap":
-        filled.character_name = `${idea.split(" ")[0]} McFlow`;
-        filled.character_profile.age = Math.floor(rand() * 15) + 20;
-        filled.character_profile.build = "lean, confident swagger";
-        filled.clips[0].id = `${idea.replace(/\s+/g, "")}Verse`;
-        filled.clips[0].audio_track.lyrics = idea;
-        filled.clips[0].scene.location = idea.includes("pool") ? "rooftop infinity pool" : "underground recording studio";
-        break;
-      case "fantasy":
-        filled.character_name = `${idea.split(" ")[0]} the ${idea.split(" ").pop()}`;
-        const races = ["Human", "Elf", "Dwarf", "Orc"];
-        filled.character_profile.race = races[Math.floor(rand() * races.length)];
-        const classes = ["Warrior", "Mage", "Rogue", "Paladin"];
-        filled.character_profile.class = classes[Math.floor(rand() * classes.length)];
-        filled.clips[0].id = `${idea.replace(/\s+/g, "")}Quest`;
-        filled.clips[0].scene.location = idea.includes("forest") ? "enchanted forest" : "ancient ruins";
-        break;
-      case "liminality":
-        filled.character_name = `Wanderer ${Math.floor(rand() * 999)}`;
-        filled.clips[0].id = `${idea.replace(/\s+/g, "")}Loop`;
-        filled.clips[0].scene.location = idea.includes("pool") ? "Level 37 poolrooms" : "endless corridor";
-        filled.clips[0].audio_track.description = `distant echoes of ${idea}`;
-        break;
-      case "cars":
-        filled.character_profile.driver = `Driver ${idea.split(" ")[0]}`;
-        const carModels = ["Nissan GT-R", "Toyota Supra", "Mazda RX-7", "Subaru WRX"];
-        filled.character_profile.car_model = carModels[Math.floor(rand() * carModels.length)];
-        filled.clips[0].id = `${idea.replace(/\s+/g, "")}Drift`;
-        filled.clips[0].scene.location = idea.includes("city") ? "neon-lit downtown" : "mountain pass";
-        break;
-      case "drama":
-        filled.character_name = idea.split(" ")[0];
-        const occupations = ["Detective", "Teacher", "Doctor", "Artist"];
-        filled.character_profile.occupation = occupations[Math.floor(rand() * occupations.length)];
-        filled.clips[0].id = `${idea.replace(/\s+/g, "")}Scene`;
-        filled.clips[0].dialogue.line = idea;
-        filled.clips[0].scene.location = ["bedroom", "hospital", "courtroom", "living room"][Math.floor(rand() * 4)];
-        break;
-      case "architecture":
-        filled.character_profile.architect_name = `${idea.split(" ")[0]} Architect`;
-        filled.clips[0].id = `${idea.replace(/\s+/g, "")}Architecture`;
-        filled.clips[0].scene.location = idea.includes("city") ? "futuristic cityscape" : "brutalist cathedral";
-        break;
-      case "ugc_content":
-        filled.character_profile.creator_name = `${idea.split(" ")[0]} Content Creator`;
-        filled.clips[0].id = `${idea.replace(/\s+/g, "")}UGC`;
-        filled.clips[0].scene.location = idea.includes("city") ? "urban street" : "cozy living room";
-        break;
-      case "podcast":
-        filled.character_profile.host_name = `${idea.split(" ")[0]} Host`;
-        filled.clips[0].id = `${idea.replace(/\s+/g, "")}Podcast`;
-        filled.clips[0].scene.location = idea.includes("crime") ? "investigation room" : "studio set";
-        break;
-      case "enhanced_drama":
-        filled.character_profile.actor_name = `${idea.split(" ")[0]} Actor`;
-        filled.clips[0].id = `${idea.replace(/\s+/g, "")}Drama`;
-        filled.clips[0].scene.location = idea.includes("court") ? "courtroom" : "intimate setting";
-        break;
-      default:
-        filled.clips[0].id = `${idea.replace(/\s+/g, "")}Clip`;
-        filled.clips[0].audio_track.lyrics = idea;
-        break;
+  const generateAIEnhancedPrompt = async (template, idea, templateType) => {
+    const systemPrompt = `You are a VEO-3 prompt generator. Create a unique, creative prompt based on the user's idea and template type. Fill ALL null values with creative, contextually appropriate content. Maintain the template structure but enhance it with AI creativity.
+
+Template Type: ${templateType}
+User Idea: ${idea}
+
+Rules:
+1. Fill ALL null values with creative, appropriate content
+2. Keep the template structure intact
+3. Make it unique and relevant to the idea
+4. Use cinematic language and technical details
+5. Ensure consistency across all fields
+6. No subtitles should be true`;
+    const completion = await websim.chat.completions.create({
+      messages: [
+        { role: "system", content: systemPrompt },
+        { role: "user", content: `Create a VEO-3 prompt for: ${idea}` }
+      ],
+      json: true
+    });
+    try {
+      const generatedPrompt = JSON.parse(completion.content);
+      return generatedPrompt;
+    } catch (error) {
+      return template;
     }
-    return filled;
-  }, []);
-  const inspireMe = useCallback(() => {
+  };
+  const inspireMe = useCallback(async () => {
     if (inspirationsLoading || !inspirationsData || inspirationsData.length === 0) {
       setIdeaInput("Loading inspirations...");
       return;
     }
     const randomInspiration = inspirationsData[Math.floor(Math.random() * inspirationsData.length)];
-    setIdeaInput(randomInspiration.idea_text);
+    const baseIdea = randomInspiration.idea_text;
+    setIdeaInput("Enhancing inspiration...");
+    const enhancedIdea = await websim.chat.completions.create({
+      messages: [
+        { role: "system", content: `You are a creative assistant. Take the base inspiration and enhance it with more detail and creativity for a ${currentTemplateType} style prompt.` },
+        { role: "user", content: `Enhance this idea: ${baseIdea}` }
+      ]
+    });
+    setIdeaInput(enhancedIdea.content || baseIdea);
     const textarea = document.getElementById("ideaInput");
     if (textarea) {
       textarea.style.boxShadow = "0 0 20px rgba(0, 245, 255, 0.8)";
@@ -724,7 +678,7 @@ function App() {
         textarea.style.boxShadow = "";
       }, 500);
     }
-  }, [inspirationsData, inspirationsLoading]);
+  }, [inspirationsData, inspirationsLoading, currentTemplateType]);
   const copyToClipboard = useCallback(() => {
     navigator.clipboard.writeText(outputPromptText).then(() => {
       const btn = document.getElementById("copyBtn");
@@ -808,7 +762,7 @@ function App() {
       color: "#00f5ff"
     }, children: "Loading templates..." }, void 0, false, {
       fileName: "<stdin>",
-      lineNumber: 764,
+      lineNumber: 721,
       columnNumber: 13
     }, this);
   }
@@ -816,24 +770,24 @@ function App() {
     /* @__PURE__ */ jsxDEV("header", { className: "header", children: [
       /* @__PURE__ */ jsxDEV("h1", { className: "glitch", "data-text": "VEO-3 PROMPT GENERATOR", children: "VEO-3 PROMPT GENERATOR" }, void 0, false, {
         fileName: "<stdin>",
-        lineNumber: 781,
+        lineNumber: 738,
         columnNumber: 17
       }, this),
-      /* @__PURE__ */ jsxDEV("p", { className: "subtitle", children: "Create stunning AI video prompts with vaporwave aesthetics" }, void 0, false, {
+      /* @__PURE__ */ jsxDEV("p", { className: "subtitle", children: "AI-powered prompt generation with vaporwave aesthetics" }, void 0, false, {
         fileName: "<stdin>",
-        lineNumber: 782,
+        lineNumber: 739,
         columnNumber: 17
       }, this)
     ] }, void 0, true, {
       fileName: "<stdin>",
-      lineNumber: 780,
+      lineNumber: 737,
       columnNumber: 13
     }, this),
     /* @__PURE__ */ jsxDEV("div", { className: "main-content", children: [
       /* @__PURE__ */ jsxDEV("div", { className: "template-selector", children: [
         /* @__PURE__ */ jsxDEV("h2", { children: "Select Template" }, void 0, false, {
           fileName: "<stdin>",
-          lineNumber: 787,
+          lineNumber: 744,
           columnNumber: 21
         }, this),
         /* @__PURE__ */ jsxDEV("div", { className: "template-grid", children: templatesData?.map((template) => /* @__PURE__ */ jsxDEV(
@@ -854,12 +808,12 @@ function App() {
                 template.id === "enhanced_drama" && "\u{1F3AC}"
               ] }, void 0, true, {
                 fileName: "<stdin>",
-                lineNumber: 795,
+                lineNumber: 752,
                 columnNumber: 33
               }, this),
               /* @__PURE__ */ jsxDEV("span", { children: template.name }, void 0, false, {
                 fileName: "<stdin>",
-                lineNumber: 806,
+                lineNumber: 763,
                 columnNumber: 33
               }, this)
             ]
@@ -868,18 +822,18 @@ function App() {
           true,
           {
             fileName: "<stdin>",
-            lineNumber: 790,
+            lineNumber: 747,
             columnNumber: 29
           },
           this
         )) }, void 0, false, {
           fileName: "<stdin>",
-          lineNumber: 788,
+          lineNumber: 745,
           columnNumber: 21
         }, this)
       ] }, void 0, true, {
         fileName: "<stdin>",
-        lineNumber: 786,
+        lineNumber: 743,
         columnNumber: 17
       }, this),
       /* @__PURE__ */ jsxDEV("div", { className: "generator-panel", children: [
@@ -888,19 +842,19 @@ function App() {
             "Your Idea ",
             /* @__PURE__ */ jsxDEV("span", { className: "neon", children: "\u2728" }, void 0, false, {
               fileName: "<stdin>",
-              lineNumber: 814,
+              lineNumber: 771,
               columnNumber: 39
             }, this)
           ] }, void 0, true, {
             fileName: "<stdin>",
-            lineNumber: 814,
+            lineNumber: 771,
             columnNumber: 25
           }, this),
           /* @__PURE__ */ jsxDEV(
             "textarea",
             {
               id: "ideaInput",
-              placeholder: "Enter your creative idea here... or let the AI inspire you!",
+              placeholder: "Enter your creative idea here... or let AI inspire you!",
               rows: "3",
               value: ideaInput,
               onChange: (e) => setIdeaInput(e.target.value)
@@ -909,70 +863,83 @@ function App() {
             false,
             {
               fileName: "<stdin>",
-              lineNumber: 815,
+              lineNumber: 772,
               columnNumber: 25
             },
             this
           ),
-          /* @__PURE__ */ jsxDEV("button", { id: "generateBtn", className: "neon-btn", onClick: generatePrompt, children: /* @__PURE__ */ jsxDEV("span", { children: "GENERATE PROMPT" }, void 0, false, {
+          /* @__PURE__ */ jsxDEV(
+            "button",
+            {
+              id: "generateBtn",
+              className: "neon-btn",
+              onClick: generatePrompt,
+              disabled: isGenerating,
+              children: /* @__PURE__ */ jsxDEV("span", { children: isGenerating ? "GENERATING..." : "GENERATE PROMPT" }, void 0, false, {
+                fileName: "<stdin>",
+                lineNumber: 785,
+                columnNumber: 29
+              }, this)
+            },
+            void 0,
+            false,
+            {
+              fileName: "<stdin>",
+              lineNumber: 779,
+              columnNumber: 25
+            },
+            this
+          ),
+          /* @__PURE__ */ jsxDEV("button", { id: "inspireBtn", className: "inspire-btn", onClick: inspireMe, children: /* @__PURE__ */ jsxDEV("span", { children: "\u{1F3B2} AI INSPIRE" }, void 0, false, {
             fileName: "<stdin>",
-            lineNumber: 823,
+            lineNumber: 788,
             columnNumber: 29
           }, this) }, void 0, false, {
             fileName: "<stdin>",
-            lineNumber: 822,
-            columnNumber: 25
-          }, this),
-          /* @__PURE__ */ jsxDEV("button", { id: "inspireBtn", className: "inspire-btn", onClick: inspireMe, children: /* @__PURE__ */ jsxDEV("span", { children: "\u{1F3B2} INSPIRE ME" }, void 0, false, {
-            fileName: "<stdin>",
-            lineNumber: 826,
-            columnNumber: 29
-          }, this) }, void 0, false, {
-            fileName: "<stdin>",
-            lineNumber: 825,
+            lineNumber: 787,
             columnNumber: 25
           }, this)
         ] }, void 0, true, {
           fileName: "<stdin>",
-          lineNumber: 813,
+          lineNumber: 770,
           columnNumber: 21
         }, this),
         /* @__PURE__ */ jsxDEV("div", { className: "output-section", children: [
           /* @__PURE__ */ jsxDEV("h3", { children: [
-            "Generated Prompt ",
+            "AI Generated Prompt ",
             /* @__PURE__ */ jsxDEV("span", { className: "neon", children: "\u{1F4CB}" }, void 0, false, {
               fileName: "<stdin>",
-              lineNumber: 831,
-              columnNumber: 46
+              lineNumber: 793,
+              columnNumber: 49
             }, this)
           ] }, void 0, true, {
             fileName: "<stdin>",
-            lineNumber: 831,
+            lineNumber: 793,
             columnNumber: 25
           }, this),
           /* @__PURE__ */ jsxDEV("div", { className: "output-container", children: [
-            /* @__PURE__ */ jsxDEV("pre", { id: "outputPrompt", children: outputPromptText }, void 0, false, {
+            /* @__PURE__ */ jsxDEV("pre", { id: "outputPrompt", children: isGenerating ? "Creating your unique prompt..." : outputPromptText }, void 0, false, {
               fileName: "<stdin>",
-              lineNumber: 833,
+              lineNumber: 795,
               columnNumber: 29
             }, this),
             showCopyBtn && /* @__PURE__ */ jsxDEV("button", { id: "copyBtn", className: "copy-btn", onClick: copyToClipboard, children: /* @__PURE__ */ jsxDEV("span", { children: "COPY TO CLIPBOARD" }, void 0, false, {
               fileName: "<stdin>",
-              lineNumber: 836,
+              lineNumber: 800,
               columnNumber: 37
             }, this) }, void 0, false, {
               fileName: "<stdin>",
-              lineNumber: 835,
+              lineNumber: 799,
               columnNumber: 33
             }, this)
           ] }, void 0, true, {
             fileName: "<stdin>",
-            lineNumber: 832,
+            lineNumber: 794,
             columnNumber: 25
           }, this)
         ] }, void 0, true, {
           fileName: "<stdin>",
-          lineNumber: 830,
+          lineNumber: 792,
           columnNumber: 21
         }, this),
         /* @__PURE__ */ jsxDEV("div", { className: "input-section", style: { marginTop: "2rem" }, children: [
@@ -980,12 +947,12 @@ function App() {
             "Add New Inspiration ",
             /* @__PURE__ */ jsxDEV("span", { className: "neon", children: "\u{1F4A1}" }, void 0, false, {
               fileName: "<stdin>",
-              lineNumber: 844,
+              lineNumber: 808,
               columnNumber: 49
             }, this)
           ] }, void 0, true, {
             fileName: "<stdin>",
-            lineNumber: 844,
+            lineNumber: 808,
             columnNumber: 25
           }, this),
           /* @__PURE__ */ jsxDEV(
@@ -1000,53 +967,53 @@ function App() {
             false,
             {
               fileName: "<stdin>",
-              lineNumber: 845,
+              lineNumber: 809,
               columnNumber: 25
             },
             this
           ),
           /* @__PURE__ */ jsxDEV("button", { className: "neon-btn", style: { background: "linear-gradient(45deg, #00f5ff, #8b00ff)" }, onClick: addInspiration, children: /* @__PURE__ */ jsxDEV("span", { children: "ADD INSPIRATION" }, void 0, false, {
             fileName: "<stdin>",
-            lineNumber: 852,
+            lineNumber: 816,
             columnNumber: 29
           }, this) }, void 0, false, {
             fileName: "<stdin>",
-            lineNumber: 851,
+            lineNumber: 815,
             columnNumber: 25
           }, this)
         ] }, void 0, true, {
           fileName: "<stdin>",
-          lineNumber: 843,
+          lineNumber: 807,
           columnNumber: 21
         }, this)
       ] }, void 0, true, {
         fileName: "<stdin>",
-        lineNumber: 812,
+        lineNumber: 769,
         columnNumber: 17
       }, this)
     ] }, void 0, true, {
       fileName: "<stdin>",
-      lineNumber: 785,
+      lineNumber: 742,
       columnNumber: 13
     }, this),
-    /* @__PURE__ */ jsxDEV("div", { className: "footer", children: /* @__PURE__ */ jsxDEV("p", { children: "Powered by vaporwave dreams and neon nights \u2728" }, void 0, false, {
+    /* @__PURE__ */ jsxDEV("div", { className: "footer", children: /* @__PURE__ */ jsxDEV("p", { children: "Powered by AI magic and vaporwave dreams \u2728" }, void 0, false, {
       fileName: "<stdin>",
-      lineNumber: 859,
+      lineNumber: 823,
       columnNumber: 17
     }, this) }, void 0, false, {
       fileName: "<stdin>",
-      lineNumber: 858,
+      lineNumber: 822,
       columnNumber: 13
     }, this)
   ] }, void 0, true, {
     fileName: "<stdin>",
-    lineNumber: 779,
+    lineNumber: 736,
     columnNumber: 9
   }, this);
 }
 const root = createRoot(document.getElementById("root"));
 root.render(/* @__PURE__ */ jsxDEV(App, {}, void 0, false, {
   fileName: "<stdin>",
-  lineNumber: 866,
+  lineNumber: 830,
   columnNumber: 13
 }));

@@ -286,6 +286,19 @@ textarea:focus {
     100% { transform: skew(0deg); }
 }
 
+/* Add these new styles for the loading state */
+.neon-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+    0% { opacity: 0.6; }
+    50% { opacity: 0.8; }
+    100% { opacity: 0.6; }
+}
+
 @media (max-width: 768px) {
     .main-content {
         grid-template-columns: 1fr;
