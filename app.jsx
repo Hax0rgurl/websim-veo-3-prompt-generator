@@ -247,7 +247,6 @@ function App() {
         for (const type in initialInspirations) {
           for (const idea of initialInspirations[type]) {
             await room.collection("inspiration_v1").create({
-              // create will generate id automatically
               template_type: type,
               idea_text: idea
             });
@@ -257,7 +256,7 @@ function App() {
     };
     populateInitialData();
   }, []);
-  const currentTemplate = templatesData.find((t) => t.id === currentTemplateType);
+  const currentTemplate = templatesData?.find((t) => t.id === currentTemplateType);
   const generatePrompt = useCallback(() => {
     if (!ideaInput.trim()) {
       alert("Please enter an idea first!");
@@ -278,7 +277,7 @@ function App() {
         outputContainer.style.boxShadow = "";
       }, 1e3);
     }
-  }, [ideaInput, currentTemplate, currentTemplateType, fillTemplate]);
+  }, [ideaInput, currentTemplate, currentTemplateType]);
   const fillTemplate = useCallback((template, idea, templateType) => {
     const filled = JSON.parse(JSON.stringify(template));
     switch (templateType) {
@@ -324,7 +323,7 @@ function App() {
     return filled;
   }, []);
   const inspireMe = useCallback(() => {
-    if (inspirationsLoading || inspirationsData.length === 0) {
+    if (inspirationsLoading || !inspirationsData || inspirationsData.length === 0) {
       setIdeaInput("Loading inspirations...");
       return;
     }
@@ -341,11 +340,13 @@ function App() {
   const copyToClipboard = useCallback(() => {
     navigator.clipboard.writeText(outputPromptText).then(() => {
       const btn = document.getElementById("copyBtn");
-      const originalHtml = btn.innerHTML;
-      btn.innerHTML = "<span>COPIED! \u2713</span>";
-      setTimeout(() => {
-        btn.innerHTML = originalHtml;
-      }, 2e3);
+      if (btn) {
+        const originalHtml = btn.innerHTML;
+        btn.innerHTML = "<span>COPIED! \u2713</span>";
+        setTimeout(() => {
+          btn.innerHTML = originalHtml;
+        }, 2e3);
+      }
     });
   }, [outputPromptText]);
   const addInspiration = useCallback(async () => {
@@ -362,6 +363,26 @@ function App() {
     alert("Inspiration added!");
   }, [newInspirationText, currentTemplateType]);
   useEffect(() => {
+    const style = document.createElement("style");
+    style.textContent = `
+            @keyframes float {
+                0%, 100% {
+                    transform: translateY(0) translateX(0);
+                    opacity: 0;
+                }
+                10% {
+                    opacity: 1;
+                }
+                90% {
+                    opacity: 1;
+                }
+                100% {
+                    transform: translateY(-100vh) translateX(100px);
+                    opacity: 0;
+                }
+            }
+        `;
+    document.head.appendChild(style);
     const particleCount = 50;
     const container = document.body;
     const particles = [];
@@ -385,40 +406,49 @@ function App() {
     }
     return () => {
       particles.forEach((p) => p.remove());
+      style.remove();
     };
   }, []);
   if (templatesLoading) {
-    return /* @__PURE__ */ jsxDEV("div", { className: "loading-screen", children: "Loading templates..." }, void 0, false, {
+    return /* @__PURE__ */ jsxDEV("div", { className: "loading-screen", style: {
+      display: "flex",
+      alignItems: "center",
+      justifyContent: "center",
+      minHeight: "100vh",
+      fontFamily: "Orbitron, monospace",
+      fontSize: "1.5rem",
+      color: "#00f5ff"
+    }, children: "Loading templates..." }, void 0, false, {
       fileName: "<stdin>",
-      lineNumber: 352,
-      columnNumber: 16
+      lineNumber: 374,
+      columnNumber: 13
     }, this);
   }
   return /* @__PURE__ */ jsxDEV("div", { className: "container", children: [
     /* @__PURE__ */ jsxDEV("header", { className: "header", children: [
       /* @__PURE__ */ jsxDEV("h1", { className: "glitch", "data-text": "VEO-3 PROMPT GENERATOR", children: "VEO-3 PROMPT GENERATOR" }, void 0, false, {
         fileName: "<stdin>",
-        lineNumber: 358,
+        lineNumber: 391,
         columnNumber: 17
       }, this),
       /* @__PURE__ */ jsxDEV("p", { className: "subtitle", children: "Create stunning AI video prompts with vaporwave aesthetics" }, void 0, false, {
         fileName: "<stdin>",
-        lineNumber: 359,
+        lineNumber: 392,
         columnNumber: 17
       }, this)
     ] }, void 0, true, {
       fileName: "<stdin>",
-      lineNumber: 357,
+      lineNumber: 390,
       columnNumber: 13
     }, this),
     /* @__PURE__ */ jsxDEV("div", { className: "main-content", children: [
       /* @__PURE__ */ jsxDEV("div", { className: "template-selector", children: [
         /* @__PURE__ */ jsxDEV("h2", { children: "Select Template" }, void 0, false, {
           fileName: "<stdin>",
-          lineNumber: 364,
+          lineNumber: 397,
           columnNumber: 21
         }, this),
-        /* @__PURE__ */ jsxDEV("div", { className: "template-grid", children: templatesData.map((template) => /* @__PURE__ */ jsxDEV(
+        /* @__PURE__ */ jsxDEV("div", { className: "template-grid", children: templatesData?.map((template) => /* @__PURE__ */ jsxDEV(
           "button",
           {
             className: `template-btn ${currentTemplateType === template.id ? "active" : ""}`,
@@ -432,12 +462,12 @@ function App() {
                 template.id === "drama" && "\u{1F3AD}"
               ] }, void 0, true, {
                 fileName: "<stdin>",
-                lineNumber: 372,
+                lineNumber: 405,
                 columnNumber: 33
               }, this),
               /* @__PURE__ */ jsxDEV("span", { children: template.name }, void 0, false, {
                 fileName: "<stdin>",
-                lineNumber: 379,
+                lineNumber: 412,
                 columnNumber: 33
               }, this)
             ]
@@ -446,18 +476,18 @@ function App() {
           true,
           {
             fileName: "<stdin>",
-            lineNumber: 367,
+            lineNumber: 400,
             columnNumber: 29
           },
           this
         )) }, void 0, false, {
           fileName: "<stdin>",
-          lineNumber: 365,
+          lineNumber: 398,
           columnNumber: 21
         }, this)
       ] }, void 0, true, {
         fileName: "<stdin>",
-        lineNumber: 363,
+        lineNumber: 396,
         columnNumber: 17
       }, this),
       /* @__PURE__ */ jsxDEV("div", { className: "generator-panel", children: [
@@ -466,12 +496,12 @@ function App() {
             "Your Idea ",
             /* @__PURE__ */ jsxDEV("span", { className: "neon", children: "\u2728" }, void 0, false, {
               fileName: "<stdin>",
-              lineNumber: 387,
+              lineNumber: 420,
               columnNumber: 39
             }, this)
           ] }, void 0, true, {
             fileName: "<stdin>",
-            lineNumber: 387,
+            lineNumber: 420,
             columnNumber: 25
           }, this),
           /* @__PURE__ */ jsxDEV(
@@ -487,32 +517,32 @@ function App() {
             false,
             {
               fileName: "<stdin>",
-              lineNumber: 388,
+              lineNumber: 421,
               columnNumber: 25
             },
             this
           ),
           /* @__PURE__ */ jsxDEV("button", { id: "generateBtn", className: "neon-btn", onClick: generatePrompt, children: /* @__PURE__ */ jsxDEV("span", { children: "GENERATE PROMPT" }, void 0, false, {
             fileName: "<stdin>",
-            lineNumber: 396,
+            lineNumber: 429,
             columnNumber: 29
           }, this) }, void 0, false, {
             fileName: "<stdin>",
-            lineNumber: 395,
+            lineNumber: 428,
             columnNumber: 25
           }, this),
           /* @__PURE__ */ jsxDEV("button", { id: "inspireBtn", className: "inspire-btn", onClick: inspireMe, children: /* @__PURE__ */ jsxDEV("span", { children: "\u{1F3B2} INSPIRE ME" }, void 0, false, {
             fileName: "<stdin>",
-            lineNumber: 399,
+            lineNumber: 432,
             columnNumber: 29
           }, this) }, void 0, false, {
             fileName: "<stdin>",
-            lineNumber: 398,
+            lineNumber: 431,
             columnNumber: 25
           }, this)
         ] }, void 0, true, {
           fileName: "<stdin>",
-          lineNumber: 386,
+          lineNumber: 419,
           columnNumber: 21
         }, this),
         /* @__PURE__ */ jsxDEV("div", { className: "output-section", children: [
@@ -520,37 +550,37 @@ function App() {
             "Generated Prompt ",
             /* @__PURE__ */ jsxDEV("span", { className: "neon", children: "\u{1F4CB}" }, void 0, false, {
               fileName: "<stdin>",
-              lineNumber: 404,
+              lineNumber: 437,
               columnNumber: 46
             }, this)
           ] }, void 0, true, {
             fileName: "<stdin>",
-            lineNumber: 404,
+            lineNumber: 437,
             columnNumber: 25
           }, this),
           /* @__PURE__ */ jsxDEV("div", { className: "output-container", children: [
             /* @__PURE__ */ jsxDEV("pre", { id: "outputPrompt", children: outputPromptText }, void 0, false, {
               fileName: "<stdin>",
-              lineNumber: 406,
+              lineNumber: 439,
               columnNumber: 29
             }, this),
             showCopyBtn && /* @__PURE__ */ jsxDEV("button", { id: "copyBtn", className: "copy-btn", onClick: copyToClipboard, children: /* @__PURE__ */ jsxDEV("span", { children: "COPY TO CLIPBOARD" }, void 0, false, {
               fileName: "<stdin>",
-              lineNumber: 409,
+              lineNumber: 442,
               columnNumber: 37
             }, this) }, void 0, false, {
               fileName: "<stdin>",
-              lineNumber: 408,
+              lineNumber: 441,
               columnNumber: 33
             }, this)
           ] }, void 0, true, {
             fileName: "<stdin>",
-            lineNumber: 405,
+            lineNumber: 438,
             columnNumber: 25
           }, this)
         ] }, void 0, true, {
           fileName: "<stdin>",
-          lineNumber: 403,
+          lineNumber: 436,
           columnNumber: 21
         }, this),
         /* @__PURE__ */ jsxDEV("div", { className: "input-section", style: { marginTop: "2rem" }, children: [
@@ -558,12 +588,12 @@ function App() {
             "Add New Inspiration ",
             /* @__PURE__ */ jsxDEV("span", { className: "neon", children: "\u{1F4A1}" }, void 0, false, {
               fileName: "<stdin>",
-              lineNumber: 417,
+              lineNumber: 450,
               columnNumber: 49
             }, this)
           ] }, void 0, true, {
             fileName: "<stdin>",
-            lineNumber: 417,
+            lineNumber: 450,
             columnNumber: 25
           }, this),
           /* @__PURE__ */ jsxDEV(
@@ -578,53 +608,53 @@ function App() {
             false,
             {
               fileName: "<stdin>",
-              lineNumber: 418,
+              lineNumber: 451,
               columnNumber: 25
             },
             this
           ),
           /* @__PURE__ */ jsxDEV("button", { className: "neon-btn", style: { background: "linear-gradient(45deg, #00f5ff, #8b00ff)" }, onClick: addInspiration, children: /* @__PURE__ */ jsxDEV("span", { children: "ADD INSPIRATION" }, void 0, false, {
             fileName: "<stdin>",
-            lineNumber: 425,
+            lineNumber: 458,
             columnNumber: 29
           }, this) }, void 0, false, {
             fileName: "<stdin>",
-            lineNumber: 424,
+            lineNumber: 457,
             columnNumber: 25
           }, this)
         ] }, void 0, true, {
           fileName: "<stdin>",
-          lineNumber: 416,
+          lineNumber: 449,
           columnNumber: 21
         }, this)
       ] }, void 0, true, {
         fileName: "<stdin>",
-        lineNumber: 385,
+        lineNumber: 418,
         columnNumber: 17
       }, this)
     ] }, void 0, true, {
       fileName: "<stdin>",
-      lineNumber: 362,
+      lineNumber: 395,
       columnNumber: 13
     }, this),
     /* @__PURE__ */ jsxDEV("div", { className: "footer", children: /* @__PURE__ */ jsxDEV("p", { children: "Powered by vaporwave dreams and neon nights \u2728" }, void 0, false, {
       fileName: "<stdin>",
-      lineNumber: 432,
+      lineNumber: 465,
       columnNumber: 17
     }, this) }, void 0, false, {
       fileName: "<stdin>",
-      lineNumber: 431,
+      lineNumber: 464,
       columnNumber: 13
     }, this)
   ] }, void 0, true, {
     fileName: "<stdin>",
-    lineNumber: 356,
+    lineNumber: 389,
     columnNumber: 9
   }, this);
 }
 const root = createRoot(document.getElementById("root"));
 root.render(/* @__PURE__ */ jsxDEV(App, {}, void 0, false, {
   fileName: "<stdin>",
-  lineNumber: 439,
+  lineNumber: 472,
   columnNumber: 13
 }));
