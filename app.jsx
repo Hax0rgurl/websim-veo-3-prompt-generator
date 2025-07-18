@@ -135,7 +135,7 @@ const initialTemplates = {
         "cinematography": { "lighting": "fluorescent flicker, pools of darkness", "tone": "unsettling, nostalgic horror" },
         "audio_track": { "description": "distant humming, fluorescent buzz, footsteps echo", "emotion": "isolation, dread", "wave_download_url": null, "youtube_reference": null, "audio_base64": null },
         "color_palette": "muddy yellows, sickly greens, off-white",
-        "dialogue": { "character": null, "line": "[whispers] I need to find the exit...", "subtitles": true },
+        "dialogue": { "character": null, "line": "[whispers] I need to find the exit...", "subtitles": false },
         "performance": { "mouth_shape_intensity": 0.3, "eye_contact_ratio": 0.2 },
         "duration_sec": 12,
         "aspect_ratio": "4:3"
@@ -199,7 +199,7 @@ const initialTemplates = {
         "cinematography": { "lighting": "soft key light, catchlights in eyes", "tone": "intimate, vulnerable" },
         "audio_track": { "dialogue": null, "emotion": "raw, authentic", "pauses": "meaningful silence", "wave_download_url": null, "youtube_reference": null, "audio_base64": null },
         "color_palette": "warm ambers, deep shadows, golden highlights",
-        "dialogue": { "character": null, "line": null, "subtext": null, "subtitles": true },
+        "dialogue": { "character": null, "line": null, "subtext": null, "subtitles": false },
         "performance": { "mouth_shape_intensity": 0.95, "eye_contact_ratio": 0.85 },
         "duration_sec": 15,
         "aspect_ratio": "16:9"
@@ -272,7 +272,7 @@ const initialTemplates = {
         "dialogue": {
           "character": null,
           "line": null,
-          "subtitles": true
+          "subtitles": false
         },
         "performance": {
           "mouth_shape_intensity": 0.4,
@@ -351,7 +351,7 @@ const initialTemplates = {
           "character": null,
           "line": null,
           "call_to_action": null,
-          "subtitles": true
+          "subtitles": false
         },
         "performance": {
           "mouth_shape_intensity": 0.9,
@@ -430,7 +430,7 @@ const initialTemplates = {
           "character": null,
           "line": null,
           "topic": null,
-          "subtitles": true
+          "subtitles": false
         },
         "performance": {
           "mouth_shape_intensity": 0.8,
@@ -511,7 +511,7 @@ const initialTemplates = {
           "line": null,
           "delivery": null,
           "subtext": null,
-          "subtitles": true
+          "subtitles": false
         },
         "performance": {
           "mouth_shape_intensity": 0.95,
