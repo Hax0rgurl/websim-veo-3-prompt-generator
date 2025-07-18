@@ -1,0 +1,630 @@
+import { jsxDEV } from "react/jsx-dev-runtime";
+import React, { useState, useEffect, useCallback } from "react";
+import { createRoot } from "react-dom/client";
+import { WebsimSocket, useQuery } from "@websim/use-query";
+const room = new WebsimSocket();
+const initialTemplates = {
+  rap: {
+    name: "Rap Vibes",
+    template_data: {
+      "character_name": null,
+      "character_profile": {
+        "age": null,
+        "height": null,
+        "build": null,
+        "skin_tone": null,
+        "hair": null,
+        "eyes": null,
+        "distinguishing_marks": null,
+        "demeanour": null
+      },
+      "global_style": {
+        "camera": null,
+        "color_grade": null,
+        "lighting": null,
+        "outfit": null,
+        "max_clip_duration_sec": 8,
+        "aspect_ratio": "16:9",
+        "mouth_shape_intensity": 0.85,
+        "eye_contact_ratio": 0.7,
+        "audio_defaults": { "format": "wav", "sample_rate_hz": 48e3, "channels": 2, "style": "trap-pop rap, 145 BPM, swung hats, sub-bass" }
+      },
+      "clips": [{
+        "id": null,
+        "shot": { "composition": null, "camera_motion": null, "frame_rate": "24 fps", "film_grain": 0.05 },
+        "subject": { "description": null, "wardrobe": null },
+        "scene": { "location": null, "time_of_day": null, "environment": null },
+        "visual_details": { "action": null, "props": null },
+        "cinematography": { "lighting": null, "tone": null },
+        "audio_track": { "lyrics": null, "emotion": null, "flow": null, "wave_download_url": null, "youtube_reference": null, "audio_base64": null },
+        "color_palette": null,
+        "dialogue": { "character": null, "line": null, "subtitles": false },
+        "performance": { "mouth_shape_intensity": 0.85, "eye_contact_ratio": 0.7 },
+        "duration_sec": 8,
+        "aspect_ratio": "16:9"
+      }]
+    }
+  },
+  fantasy: {
+    name: "Fantasy Realm",
+    template_data: {
+      "character_name": null,
+      "character_profile": {
+        "age": null,
+        "race": null,
+        "class": null,
+        "height": null,
+        "build": null,
+        "skin_tone": null,
+        "hair": null,
+        "eyes": null,
+        "distinguishing_marks": null,
+        "magical_abilities": null,
+        "equipment": null
+      },
+      "global_style": {
+        "camera": null,
+        "color_grade": "epic fantasy, mythic tones, golden hour warmth",
+        "lighting": null,
+        "outfit": null,
+        "max_clip_duration_sec": 10,
+        "aspect_ratio": "21:9",
+        "mouth_shape_intensity": 0.75,
+        "eye_contact_ratio": 0.8,
+        "audio_defaults": { "format": "wav", "sample_rate_hz": 48e3, "channels": 2, "style": "orchestral fantasy score, 120 BPM, ethereal choir, string sections" }
+      },
+      "clips": [{
+        "id": null,
+        "shot": { "composition": null, "camera_motion": null, "frame_rate": "24 fps", "film_grain": 0.1 },
+        "subject": { "description": null, "wardrobe": null, "weapons": null, "armor": null },
+        "scene": { "location": null, "time_of_day": null, "environment": null, "weather": null },
+        "visual_details": { "action": null, "magic_effects": null, "creatures": null },
+        "cinematography": { "lighting": null, "tone": null },
+        "audio_track": { "description": null, "emotion": null, "instruments": null, "wave_download_url": null, "youtube_reference": null, "audio_base64": null },
+        "color_palette": null,
+        "dialogue": { "character": null, "line": null, "language": "Common Tongue", "subtitles": true },
+        "performance": { "mouth_shape_intensity": 0.75, "eye_contact_ratio": 0.8 },
+        "duration_sec": 10,
+        "aspect_ratio": "21:9"
+      }]
+    }
+  },
+  liminality: {
+    name: "Liminal Spaces",
+    template_data: {
+      "character_name": null,
+      "character_profile": { "age": null, "appearance": "nondescript wanderer", "clothing": null, "state": "lost in transition", "memories": "fading" },
+      "global_style": {
+        "camera": "VHS handheld, security cam aesthetic",
+        "color_grade": "washed out, fluorescent greens, sickly yellows",
+        "lighting": "overhead fluorescents, flickering, harsh shadows",
+        "outfit": "casual attire, slightly outdated",
+        "max_clip_duration_sec": 12,
+        "aspect_ratio": "4:3",
+        "mouth_shape_intensity": 0.3,
+        "eye_contact_ratio": 0.2,
+        "audio_defaults": { "format": "wav", "sample_rate_hz": 44100, "channels": 2, "style": "ambient drone, 60 BPM, distant hums, flickering lights" }
+      },
+      "clips": [{
+        "id": null,
+        "shot": { "composition": "security camera angle, wide shot", "camera_motion": "static, occasional glitch", "frame_rate": "30 fps", "vhs_distortion": 0.8 },
+        "subject": { "description": null, "movement": "unsettling, uncanny" },
+        "scene": { "location": null, "level": null, "features": ["yellow walls", "wet carpet", "buzzing lights"], "exit_signs": "non-functional" },
+        "visual_details": { "atmosphere": "oppressive silence", "anomalies": null, "geometry": "impossible" },
+        "cinematography": { "lighting": "fluorescent flicker, pools of darkness", "tone": "unsettling, nostalgic horror" },
+        "audio_track": { "description": "distant humming, fluorescent buzz, footsteps echo", "emotion": "isolation, dread", "wave_download_url": null, "youtube_reference": null, "audio_base64": null },
+        "color_palette": "muddy yellows, sickly greens, off-white",
+        "dialogue": { "character": null, "line": "[whispers] I need to find the exit...", "subtitles": true },
+        "performance": { "mouth_shape_intensity": 0.3, "eye_contact_ratio": 0.2 },
+        "duration_sec": 12,
+        "aspect_ratio": "4:3"
+      }]
+    }
+  },
+  cars: {
+    name: "Auto Dreams",
+    template_data: {
+      "character_name": null,
+      "character_profile": { "driver": null, "car_model": null, "year": null, "modifications": null, "paint": null },
+      "global_style": {
+        "camera": "drone tracking, rolling shots, low angle",
+        "color_grade": "sunset oranges, chrome reflections, deep blacks",
+        "lighting": "golden hour, city lights, neon underglow",
+        "outfit": "streetwear, racing jacket",
+        "max_clip_duration_sec": 6,
+        "aspect_ratio": "2.39:1",
+        "mouth_shape_intensity": 0.6,
+        "eye_contact_ratio": 0.9,
+        "audio_defaults": { "format": "wav", "sample_rate_hz": 48e3, "channels": 2, "style": "synthwave, 128 BPM, bass-heavy, engine rev samples" }
+      },
+      "clips": [{
+        "id": null,
+        "shot": { "composition": "tracking shot, car profile", "camera_motion": "smooth pursuit, 120 fps slow-mo", "frame_rate": "120 fps", "motion_blur": 0.3 },
+        "subject": { "description": null, "vehicle": null, "driver": null },
+        "scene": { "location": null, "time": null, "road_type": null, "surroundings": null },
+        "visual_details": { "action": "drifting, tire smoke, sparks", "effects": "motion blur, speed lines" },
+        "cinematography": { "lighting": "neon reflections, city glow", "tone": "energetic, rebellious" },
+        "audio_track": { "description": "engine rev, tire screech, synthwave bass", "emotion": "adrenaline, freedom", "wave_download_url": null, "youtube_reference": null, "audio_base64": null },
+        "color_palette": "sunset orange, neon blue, chrome silver",
+        "dialogue": { "character": null, "line": "Feel the rush of the night...", "subtitles": false },
+        "performance": { "mouth_shape_intensity": 0.6, "eye_contact_ratio": 0.9 },
+        "duration_sec": 6,
+        "aspect_ratio": "2.39:1"
+      }]
+    }
+  },
+  drama: {
+    name: "Drama Dialogue",
+    template_data: {
+      "character_name": null,
+      "character_profile": { "name": null, "age": null, "occupation": null, "emotional_state": null, "motivation": null, "conflict": null },
+      "global_style": {
+        "camera": "intimate close-ups, handheld emotional",
+        "color_grade": "cinematic drama, warm skin tones",
+        "lighting": "cinematic three-point, window light",
+        "outfit": "character appropriate wardrobe",
+        "max_clip_duration_sec": 15,
+        "aspect_ratio": "16:9",
+        "mouth_shape_intensity": 0.95,
+        "eye_contact_ratio": 0.85,
+        "audio_defaults": { "format": "wav", "sample_rate_hz": 48e3, "channels": 2, "style": "orchestral drama, 90 BPM, emotional strings" }
+      },
+      "clips": [{
+        "id": null,
+        "shot": { "composition": "extreme close-up, emotional intensity", "camera_motion": "subtle handheld, breathing with emotion", "frame_rate": "24 fps", "bokeh": 0.8 },
+        "subject": { "description": null, "expression": null, "gestures": null },
+        "scene": { "location": null, "time": null, "setting": null, "props": null },
+        "visual_details": { "action": "emotional delivery, tear formation", "microexpressions": "eye twitches, lip quiver" },
+        "cinematography": { "lighting": "soft key light, catchlights in eyes", "tone": "intimate, vulnerable" },
+        "audio_track": { "dialogue": null, "emotion": "raw, authentic", "pauses": "meaningful silence", "wave_download_url": null, "youtube_reference": null, "audio_base64": null },
+        "color_palette": "warm ambers, deep shadows, golden highlights",
+        "dialogue": { "character": null, "line": null, "subtext": null, "subtitles": true },
+        "performance": { "mouth_shape_intensity": 0.95, "eye_contact_ratio": 0.85 },
+        "duration_sec": 15,
+        "aspect_ratio": "16:9"
+      }]
+    }
+  }
+};
+const initialInspirations = {
+  rap: [
+    "A rooftop party with neon lights and flying money",
+    "Underground rap battle in a parking garage",
+    "Luxury car with gold rims and champagne",
+    "Recording studio with LED panels and smoke"
+  ],
+  fantasy: [
+    "Dragon-slaying warrior with glowing sword",
+    "Forest elf casting nature magic",
+    "Dark wizard summoning shadows",
+    "Crystal caves with ancient runes"
+  ],
+  liminality: [
+    "Endless office corridors with buzzing lights",
+    "Abandoned mall with escalators to nowhere",
+    "Empty swimming pool with broken tiles",
+    "Parking garage that loops forever"
+  ],
+  cars: [
+    "Midnight Tokyo drift scene",
+    "Desert highway at sunset",
+    "Underground parking with neon lights",
+    "Mountain pass with cherry blossoms"
+  ],
+  drama: [
+    "Breakup scene in the rain",
+    "Deathbed confession",
+    "Reunion after years apart",
+    "Courtroom final statement"
+  ]
+};
+function App() {
+  const [currentTemplateType, setCurrentTemplateType] = useState("rap");
+  const [ideaInput, setIdeaInput] = useState("");
+  const [outputPromptText, setOutputPromptText] = useState("Click generate to create your VEO-3 prompt...");
+  const [showCopyBtn, setShowCopyBtn] = useState(false);
+  const [newInspirationText, setNewInspirationText] = useState("");
+  const { data: templatesData, loading: templatesLoading } = useQuery(room.collection("template_v1"));
+  const { data: inspirationsData, loading: inspirationsLoading } = useQuery(
+    room.collection("inspiration_v1").filter({ template_type: currentTemplateType })
+  );
+  useEffect(() => {
+    const populateInitialData = async () => {
+      const existingTemplates = await room.collection("template_v1").getList();
+      if (existingTemplates.length === 0) {
+        console.log("Populating initial templates...");
+        for (const key in initialTemplates) {
+          await room.collection("template_v1").upsert({
+            id: key,
+            name: initialTemplates[key].name,
+            template_data: initialTemplates[key].template_data
+          });
+        }
+      }
+      const existingInspirations = await room.collection("inspiration_v1").getList();
+      if (existingInspirations.length === 0) {
+        console.log("Populating initial inspirations...");
+        for (const type in initialInspirations) {
+          for (const idea of initialInspirations[type]) {
+            await room.collection("inspiration_v1").create({
+              // create will generate id automatically
+              template_type: type,
+              idea_text: idea
+            });
+          }
+        }
+      }
+    };
+    populateInitialData();
+  }, []);
+  const currentTemplate = templatesData.find((t) => t.id === currentTemplateType);
+  const generatePrompt = useCallback(() => {
+    if (!ideaInput.trim()) {
+      alert("Please enter an idea first!");
+      return;
+    }
+    if (!currentTemplate) {
+      setOutputPromptText("Loading template...");
+      return;
+    }
+    const template = currentTemplate.template_data;
+    const filledPrompt = fillTemplate(template, ideaInput, currentTemplateType);
+    setOutputPromptText(JSON.stringify(filledPrompt, null, 2));
+    setShowCopyBtn(true);
+    const outputContainer = document.querySelector(".output-container");
+    if (outputContainer) {
+      outputContainer.style.boxShadow = "0 0 30px rgba(255, 149, 0, 0.5)";
+      setTimeout(() => {
+        outputContainer.style.boxShadow = "";
+      }, 1e3);
+    }
+  }, [ideaInput, currentTemplate, currentTemplateType, fillTemplate]);
+  const fillTemplate = useCallback((template, idea, templateType) => {
+    const filled = JSON.parse(JSON.stringify(template));
+    switch (templateType) {
+      case "rap":
+        filled.character_name = `${idea.split(" ")[0]} McFlow`;
+        filled.character_profile.age = Math.floor(Math.random() * 15) + 20;
+        filled.character_profile.build = "lean, confident swagger";
+        filled.clips[0].id = `${idea.replace(/\s+/g, "")}Verse`;
+        filled.clips[0].audio_track.lyrics = idea;
+        filled.clips[0].scene.location = idea.includes("pool") ? "rooftop infinity pool" : "underground recording studio";
+        break;
+      case "fantasy":
+        filled.character_name = `${idea.split(" ")[0]} the ${idea.split(" ").pop()}`;
+        filled.character_profile.race = ["Human", "Elf", "Dwarf", "Orc"][Math.floor(Math.random() * 4)];
+        filled.character_profile.class = ["Warrior", "Mage", "Rogue", "Paladin"][Math.floor(Math.random() * 4)];
+        filled.clips[0].id = `${idea.replace(/\s+/g, "")}Quest`;
+        filled.clips[0].scene.location = idea.includes("forest") ? "enchanted forest" : "ancient ruins";
+        break;
+      case "liminality":
+        filled.character_name = `Wanderer ${Math.floor(Math.random() * 999)}`;
+        filled.clips[0].id = `${idea.replace(/\s+/g, "")}Loop`;
+        filled.clips[0].scene.location = idea.includes("pool") ? "Level 37 poolrooms" : "endless corridor";
+        filled.clips[0].audio_track.description = `distant echoes of ${idea}`;
+        break;
+      case "cars":
+        filled.character_profile.driver = `Driver ${idea.split(" ")[0]}`;
+        filled.character_profile.car_model = ["Nissan GT-R", "Toyota Supra", "Mazda RX-7", "Subaru WRX"][Math.floor(Math.random() * 4)];
+        filled.clips[0].id = `${idea.replace(/\s+/g, "")}Drift`;
+        filled.clips[0].scene.location = idea.includes("city") ? "neon-lit downtown" : "mountain pass";
+        break;
+      case "drama":
+        filled.character_name = idea.split(" ")[0];
+        filled.character_profile.occupation = ["Detective", "Teacher", "Doctor", "Artist"][Math.floor(Math.random() * 4)];
+        filled.clips[0].id = `${idea.replace(/\s+/g, "")}Scene`;
+        filled.clips[0].dialogue.line = idea;
+        filled.clips[0].scene.location = ["bedroom", "hospital", "courtroom", "living room"][Math.floor(Math.random() * 4)];
+        break;
+      default:
+        filled.clips[0].id = `${idea.replace(/\s+/g, "")}Clip`;
+        filled.clips[0].audio_track.lyrics = idea;
+        break;
+    }
+    return filled;
+  }, []);
+  const inspireMe = useCallback(() => {
+    if (inspirationsLoading || inspirationsData.length === 0) {
+      setIdeaInput("Loading inspirations...");
+      return;
+    }
+    const randomInspiration = inspirationsData[Math.floor(Math.random() * inspirationsData.length)];
+    setIdeaInput(randomInspiration.idea_text);
+    const textarea = document.getElementById("ideaInput");
+    if (textarea) {
+      textarea.style.boxShadow = "0 0 20px rgba(0, 245, 255, 0.8)";
+      setTimeout(() => {
+        textarea.style.boxShadow = "";
+      }, 500);
+    }
+  }, [inspirationsData, inspirationsLoading]);
+  const copyToClipboard = useCallback(() => {
+    navigator.clipboard.writeText(outputPromptText).then(() => {
+      const btn = document.getElementById("copyBtn");
+      const originalHtml = btn.innerHTML;
+      btn.innerHTML = "<span>COPIED! \u2713</span>";
+      setTimeout(() => {
+        btn.innerHTML = originalHtml;
+      }, 2e3);
+    });
+  }, [outputPromptText]);
+  const addInspiration = useCallback(async () => {
+    const text = newInspirationText.trim();
+    if (!text) {
+      alert("Please enter an idea to add!");
+      return;
+    }
+    await room.collection("inspiration_v1").create({
+      template_type: currentTemplateType,
+      idea_text: text
+    });
+    setNewInspirationText("");
+    alert("Inspiration added!");
+  }, [newInspirationText, currentTemplateType]);
+  useEffect(() => {
+    const particleCount = 50;
+    const container = document.body;
+    const particles = [];
+    for (let i = 0; i < particleCount; i++) {
+      const particle = document.createElement("div");
+      particle.style.position = "fixed";
+      particle.style.width = "2px";
+      particle.style.height = "2px";
+      particle.style.backgroundColor = ["#ff006e", "#00f5ff", "#8b00ff"][Math.floor(Math.random() * 3)];
+      particle.style.borderRadius = "50%";
+      particle.style.pointerEvents = "none";
+      particle.style.zIndex = "1";
+      const x = Math.random() * window.innerWidth;
+      const y = Math.random() * window.innerHeight;
+      const duration = 10 + Math.random() * 20;
+      particle.style.left = x + "px";
+      particle.style.top = y + "px";
+      particle.style.animation = `float ${duration}s infinite ease-in-out`;
+      container.appendChild(particle);
+      particles.push(particle);
+    }
+    return () => {
+      particles.forEach((p) => p.remove());
+    };
+  }, []);
+  if (templatesLoading) {
+    return /* @__PURE__ */ jsxDEV("div", { className: "loading-screen", children: "Loading templates..." }, void 0, false, {
+      fileName: "<stdin>",
+      lineNumber: 352,
+      columnNumber: 16
+    }, this);
+  }
+  return /* @__PURE__ */ jsxDEV("div", { className: "container", children: [
+    /* @__PURE__ */ jsxDEV("header", { className: "header", children: [
+      /* @__PURE__ */ jsxDEV("h1", { className: "glitch", "data-text": "VEO-3 PROMPT GENERATOR", children: "VEO-3 PROMPT GENERATOR" }, void 0, false, {
+        fileName: "<stdin>",
+        lineNumber: 358,
+        columnNumber: 17
+      }, this),
+      /* @__PURE__ */ jsxDEV("p", { className: "subtitle", children: "Create stunning AI video prompts with vaporwave aesthetics" }, void 0, false, {
+        fileName: "<stdin>",
+        lineNumber: 359,
+        columnNumber: 17
+      }, this)
+    ] }, void 0, true, {
+      fileName: "<stdin>",
+      lineNumber: 357,
+      columnNumber: 13
+    }, this),
+    /* @__PURE__ */ jsxDEV("div", { className: "main-content", children: [
+      /* @__PURE__ */ jsxDEV("div", { className: "template-selector", children: [
+        /* @__PURE__ */ jsxDEV("h2", { children: "Select Template" }, void 0, false, {
+          fileName: "<stdin>",
+          lineNumber: 364,
+          columnNumber: 21
+        }, this),
+        /* @__PURE__ */ jsxDEV("div", { className: "template-grid", children: templatesData.map((template) => /* @__PURE__ */ jsxDEV(
+          "button",
+          {
+            className: `template-btn ${currentTemplateType === template.id ? "active" : ""}`,
+            onClick: () => setCurrentTemplateType(template.id),
+            children: [
+              /* @__PURE__ */ jsxDEV("span", { className: "icon", children: [
+                template.id === "rap" && "\u{1F3A4}",
+                template.id === "fantasy" && "\u{1F409}",
+                template.id === "liminality" && "\u{1F300}",
+                template.id === "cars" && "\u{1F3CE}\uFE0F",
+                template.id === "drama" && "\u{1F3AD}"
+              ] }, void 0, true, {
+                fileName: "<stdin>",
+                lineNumber: 372,
+                columnNumber: 33
+              }, this),
+              /* @__PURE__ */ jsxDEV("span", { children: template.name }, void 0, false, {
+                fileName: "<stdin>",
+                lineNumber: 379,
+                columnNumber: 33
+              }, this)
+            ]
+          },
+          template.id,
+          true,
+          {
+            fileName: "<stdin>",
+            lineNumber: 367,
+            columnNumber: 29
+          },
+          this
+        )) }, void 0, false, {
+          fileName: "<stdin>",
+          lineNumber: 365,
+          columnNumber: 21
+        }, this)
+      ] }, void 0, true, {
+        fileName: "<stdin>",
+        lineNumber: 363,
+        columnNumber: 17
+      }, this),
+      /* @__PURE__ */ jsxDEV("div", { className: "generator-panel", children: [
+        /* @__PURE__ */ jsxDEV("div", { className: "input-section", children: [
+          /* @__PURE__ */ jsxDEV("h3", { children: [
+            "Your Idea ",
+            /* @__PURE__ */ jsxDEV("span", { className: "neon", children: "\u2728" }, void 0, false, {
+              fileName: "<stdin>",
+              lineNumber: 387,
+              columnNumber: 39
+            }, this)
+          ] }, void 0, true, {
+            fileName: "<stdin>",
+            lineNumber: 387,
+            columnNumber: 25
+          }, this),
+          /* @__PURE__ */ jsxDEV(
+            "textarea",
+            {
+              id: "ideaInput",
+              placeholder: "Enter your creative idea here... or let the AI inspire you!",
+              rows: "3",
+              value: ideaInput,
+              onChange: (e) => setIdeaInput(e.target.value)
+            },
+            void 0,
+            false,
+            {
+              fileName: "<stdin>",
+              lineNumber: 388,
+              columnNumber: 25
+            },
+            this
+          ),
+          /* @__PURE__ */ jsxDEV("button", { id: "generateBtn", className: "neon-btn", onClick: generatePrompt, children: /* @__PURE__ */ jsxDEV("span", { children: "GENERATE PROMPT" }, void 0, false, {
+            fileName: "<stdin>",
+            lineNumber: 396,
+            columnNumber: 29
+          }, this) }, void 0, false, {
+            fileName: "<stdin>",
+            lineNumber: 395,
+            columnNumber: 25
+          }, this),
+          /* @__PURE__ */ jsxDEV("button", { id: "inspireBtn", className: "inspire-btn", onClick: inspireMe, children: /* @__PURE__ */ jsxDEV("span", { children: "\u{1F3B2} INSPIRE ME" }, void 0, false, {
+            fileName: "<stdin>",
+            lineNumber: 399,
+            columnNumber: 29
+          }, this) }, void 0, false, {
+            fileName: "<stdin>",
+            lineNumber: 398,
+            columnNumber: 25
+          }, this)
+        ] }, void 0, true, {
+          fileName: "<stdin>",
+          lineNumber: 386,
+          columnNumber: 21
+        }, this),
+        /* @__PURE__ */ jsxDEV("div", { className: "output-section", children: [
+          /* @__PURE__ */ jsxDEV("h3", { children: [
+            "Generated Prompt ",
+            /* @__PURE__ */ jsxDEV("span", { className: "neon", children: "\u{1F4CB}" }, void 0, false, {
+              fileName: "<stdin>",
+              lineNumber: 404,
+              columnNumber: 46
+            }, this)
+          ] }, void 0, true, {
+            fileName: "<stdin>",
+            lineNumber: 404,
+            columnNumber: 25
+          }, this),
+          /* @__PURE__ */ jsxDEV("div", { className: "output-container", children: [
+            /* @__PURE__ */ jsxDEV("pre", { id: "outputPrompt", children: outputPromptText }, void 0, false, {
+              fileName: "<stdin>",
+              lineNumber: 406,
+              columnNumber: 29
+            }, this),
+            showCopyBtn && /* @__PURE__ */ jsxDEV("button", { id: "copyBtn", className: "copy-btn", onClick: copyToClipboard, children: /* @__PURE__ */ jsxDEV("span", { children: "COPY TO CLIPBOARD" }, void 0, false, {
+              fileName: "<stdin>",
+              lineNumber: 409,
+              columnNumber: 37
+            }, this) }, void 0, false, {
+              fileName: "<stdin>",
+              lineNumber: 408,
+              columnNumber: 33
+            }, this)
+          ] }, void 0, true, {
+            fileName: "<stdin>",
+            lineNumber: 405,
+            columnNumber: 25
+          }, this)
+        ] }, void 0, true, {
+          fileName: "<stdin>",
+          lineNumber: 403,
+          columnNumber: 21
+        }, this),
+        /* @__PURE__ */ jsxDEV("div", { className: "input-section", style: { marginTop: "2rem" }, children: [
+          /* @__PURE__ */ jsxDEV("h3", { children: [
+            "Add New Inspiration ",
+            /* @__PURE__ */ jsxDEV("span", { className: "neon", children: "\u{1F4A1}" }, void 0, false, {
+              fileName: "<stdin>",
+              lineNumber: 417,
+              columnNumber: 49
+            }, this)
+          ] }, void 0, true, {
+            fileName: "<stdin>",
+            lineNumber: 417,
+            columnNumber: 25
+          }, this),
+          /* @__PURE__ */ jsxDEV(
+            "textarea",
+            {
+              placeholder: `Enter a new inspiration for ${currentTemplate?.name || "this template"}...`,
+              rows: "2",
+              value: newInspirationText,
+              onChange: (e) => setNewInspirationText(e.target.value)
+            },
+            void 0,
+            false,
+            {
+              fileName: "<stdin>",
+              lineNumber: 418,
+              columnNumber: 25
+            },
+            this
+          ),
+          /* @__PURE__ */ jsxDEV("button", { className: "neon-btn", style: { background: "linear-gradient(45deg, #00f5ff, #8b00ff)" }, onClick: addInspiration, children: /* @__PURE__ */ jsxDEV("span", { children: "ADD INSPIRATION" }, void 0, false, {
+            fileName: "<stdin>",
+            lineNumber: 425,
+            columnNumber: 29
+          }, this) }, void 0, false, {
+            fileName: "<stdin>",
+            lineNumber: 424,
+            columnNumber: 25
+          }, this)
+        ] }, void 0, true, {
+          fileName: "<stdin>",
+          lineNumber: 416,
+          columnNumber: 21
+        }, this)
+      ] }, void 0, true, {
+        fileName: "<stdin>",
+        lineNumber: 385,
+        columnNumber: 17
+      }, this)
+    ] }, void 0, true, {
+      fileName: "<stdin>",
+      lineNumber: 362,
+      columnNumber: 13
+    }, this),
+    /* @__PURE__ */ jsxDEV("div", { className: "footer", children: /* @__PURE__ */ jsxDEV("p", { children: "Powered by vaporwave dreams and neon nights \u2728" }, void 0, false, {
+      fileName: "<stdin>",
+      lineNumber: 432,
+      columnNumber: 17
+    }, this) }, void 0, false, {
+      fileName: "<stdin>",
+      lineNumber: 431,
+      columnNumber: 13
+    }, this)
+  ] }, void 0, true, {
+    fileName: "<stdin>",
+    lineNumber: 356,
+    columnNumber: 9
+  }, this);
+}
+const root = createRoot(document.getElementById("root"));
+root.render(/* @__PURE__ */ jsxDEV(App, {}, void 0, false, {
+  fileName: "<stdin>",
+  lineNumber: 439,
+  columnNumber: 13
+}));

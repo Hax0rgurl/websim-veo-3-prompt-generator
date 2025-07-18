@@ -8,78 +8,20 @@
     <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Share+Tech+Mono&display=swap" rel="stylesheet">
 </head>
 <body>
-    <div class="container">
-        <header class="header">
-            <h1 class="glitch" data-text="VEO-3 PROMPT GENERATOR">VEO-3 PROMPT GENERATOR</h1>
-            <p class="subtitle">Create stunning AI video prompts with vaporwave aesthetics</p>
-        </header>
-
-        <div class="main-content">
-            <div class="template-selector">
-                <h2>Select Template</h2>
-                <div class="template-grid">
-                    <button class="template-btn active" data-template="rap">
-                        <span class="icon">🎤</span>
-                        <span>Rap Vibes</span>
-                    </button>
-                    <button class="template-btn" data-template="fantasy">
-                        <span class="icon">🐉</span>
-                        <span>Fantasy Realm</span>
-                    </button>
-                    <button class="template-btn" data-template="liminality">
-                        <span class="icon">🌀</span>
-                        <span>Liminal Spaces</span>
-                    </button>
-                    <button class="template-btn" data-template="cars">
-                        <span class="icon">🏎️</span>
-                        <span>Auto Dreams</span>
-                    </button>
-                    <button class="template-btn" data-template="drama">
-                        <span class="icon">🎭</span>
-                        <span>Drama Dialogue</span>
-                    </button>
-                </div>
-            </div>
-
-            <div class="generator-panel">
-                <div class="input-section">
-                    <h3>Your Idea <span class="neon">✨</span></h3>
-                    <textarea id="ideaInput" placeholder="Enter your creative idea here... or let the AI inspire you!" rows="3"></textarea>
-                    <button id="generateBtn" class="neon-btn">
-                        <span>GENERATE PROMPT</span>
-                    </button>
-                    <button id="inspireBtn" class="inspire-btn">
-                        <span>🎲 INSPIRE ME</span>
-                    </button>
-                </div>
-
-                <div class="output-section">
-                    <h3>Generated Prompt <span class="neon">📋</span></h3>
-                    <div class="output-container">
-                        <pre id="outputPrompt">Click generate to create your VEO-3 prompt...</pre>
-                        <button id="copyBtn" class="copy-btn" style="display: none;">
-                            <span>COPY TO CLIPBOARD</span>
-                        </button>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <div class="footer">
-            <p>Powered by vaporwave dreams and neon nights ✨</p>
-        </div>
-    </div>
+    <div id="root"></div>
 
     <script type="importmap">
     {
         "imports": {
-            "three": "https://cdn.jsdelivr.net/npm/three@0.157.0/build/three.module.js",
-            "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.157.0/examples/jsm/"
+            "react": "https://esm.sh/react@18.2.0?dev",
+            "react/jsx-dev-runtime": "https://esm.sh/react@18.2.0/jsx-dev-runtime",
+            "react-dom/client": "https://esm.sh/react-dom@18.2.0/client?dev",
+            "@websim/use-query": "https://esm.websim.com/@websim/use-query",
+            "@websim/websim-socket": "https://esm.websim.com/@websim/websim-socket"
         }
     }
     </script>
-    <script type="module" src="script.js"></script>
+    <script type="module" src="app.jsx"></script>
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js/v8c78df7c7c0f484497ecbca7046644da1771523124516" integrity="sha512-8DS7rgIrAmghBFwoOTujcf6D9rXvH8xm8JQ1Ja01h9QX8EzXldiszufYa4IFfKdLUKTTrnSFXLDkUEOTrZQ8Qg==" data-cf-beacon='{"version":"2024.11.0","token":"4c6229722a6346bc8eb5cb0e5eae5d41","server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>
 </body>
 </html>
-

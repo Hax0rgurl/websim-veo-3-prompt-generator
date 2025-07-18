@@ -1,0 +1,37 @@
+{
+  "database": {
+    "schema": {
+      "template_v1": {
+        "id": {
+          "type": "text",
+          "description": "Unique ID for the template (e.g., 'rap', 'fantasy')",
+          "primary_key": true
+        },
+        "name": {
+          "type": "text",
+          "description": "Display name of the template"
+        },
+        "template_data": {
+          "type": "jsonb",
+          "description": "The JSON structure of the VEO-3 prompt template"
+        }
+      },
+      "inspiration_v1": {
+        "id": {
+          "type": "uuid",
+          "description": "Unique ID for the inspiration",
+          "primary_key": true
+        },
+        "template_type": {
+          "type": "text",
+          "description": "The type of template this inspiration belongs to (e.g., 'rap')"
+        },
+        "idea_text": {
+          "type": "text",
+          "description": "The actual inspiration text"
+        }
+      }
+    }
+  }
+}
+

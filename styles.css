@@ -19,7 +19,7 @@
 
 body {
     background: var(--bg-dark);
-    background-image: 
+    background-image:
         radial-gradient(circle at 20% 50%, rgba(255, 0, 110, 0.1) 0%, transparent 50%),
         radial-gradient(circle at 80% 80%, rgba(0, 245, 255, 0.1) 0%, transparent 50%),
         radial-gradient(circle at 40% 20%, rgba(139, 0, 255, 0.1) 0%, transparent 50%);
@@ -295,4 +295,3 @@ textarea:focus {
         font-size: 2rem;
     }
 }
-
