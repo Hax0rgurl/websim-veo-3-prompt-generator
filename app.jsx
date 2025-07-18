@@ -184,6 +184,322 @@ const initialTemplates = {
         "aspect_ratio": "16:9"
       }]
     }
+  },
+  architecture: {
+    name: "Architectural Visualization",
+    template_data: {
+      "character_name": null,
+      "character_profile": {
+        "architect_name": null,
+        "firm": null,
+        "specialty": null,
+        "era": null,
+        "philosophy": null
+      },
+      "global_style": {
+        "camera": "cinematic drone, architectural photography, wide-angle 24mm",
+        "color_grade": "crisp whites, concrete greys, natural wood tones",
+        "lighting": "golden hour side-lighting, dramatic shadows, volumetric rays",
+        "outfit": "modern minimalist attire, neutral colors",
+        "max_clip_duration_sec": 12,
+        "aspect_ratio": "16:9",
+        "mouth_shape_intensity": 0.4,
+        "eye_contact_ratio": 0.3,
+        "audio_defaults": {
+          "format": "wav",
+          "sample_rate_hz": 48e3,
+          "channels": 2,
+          "style": "ambient soundscape, 80 BPM, reverb-heavy, architectural acoustics"
+        }
+      },
+      "clips": [{
+        "id": null,
+        "shot": {
+          "composition": "wide establishing shot, leading lines, rule of thirds",
+          "camera_motion": "smooth drone fly-through, parallax reveal",
+          "frame_rate": "24 fps",
+          "depth_of_field": 0.7
+        },
+        "subject": {
+          "description": null,
+          "structure": null,
+          "materials": null,
+          "scale": null
+        },
+        "scene": {
+          "location": null,
+          "time_of_day": null,
+          "weather": null,
+          "surroundings": null
+        },
+        "visual_details": {
+          "architecture": null,
+          "textures": null,
+          "light_play": null,
+          "human_scale": null
+        },
+        "cinematography": {
+          "lighting": "natural light, shadows defining form",
+          "tone": "contemplative, monumental"
+        },
+        "audio_track": {
+          "description": "wind through structures, distant city sounds, material sounds",
+          "emotion": "awe, contemplation",
+          "instruments": "piano, strings, ambient textures"
+        },
+        "color_palette": "warm concrete, cool glass, natural wood",
+        "dialogue": {
+          "character": null,
+          "line": null,
+          "subtitles": true
+        },
+        "performance": {
+          "mouth_shape_intensity": 0.4,
+          "eye_contact_ratio": 0.3
+        },
+        "duration_sec": 12,
+        "aspect_ratio": "16:9"
+      }]
+    }
+  },
+  ugc_content: {
+    name: "Social Media Content",
+    template_data: {
+      "character_name": null,
+      "character_profile": {
+        "creator_name": null,
+        "niche": null,
+        "followers": null,
+        "platform": null,
+        "personality": null
+      },
+      "global_style": {
+        "camera": "phone vertical, selfie mode, quick cuts",
+        "color_grade": "Instagram filters, saturated, pop colors",
+        "lighting": "ring light, natural window light, LED panels",
+        "outfit": "trendy casual, brand visible, color coordinated",
+        "max_clip_duration_sec": 3,
+        "aspect_ratio": "9:16",
+        "mouth_shape_intensity": 0.9,
+        "eye_contact_ratio": 0.95,
+        "audio_defaults": {
+          "format": "wav",
+          "sample_rate_hz": 44100,
+          "channels": 2,
+          "style": "viral sounds, trending audio, upbeat pop"
+        }
+      },
+      "clips": [{
+        "id": null,
+        "shot": {
+          "composition": "vertical mobile framing, face-centered, quick transitions",
+          "camera_motion": "handheld, snap zooms, whip pans",
+          "frame_rate": "30 fps",
+          "transitions": "jump cuts, match cuts"
+        },
+        "subject": {
+          "description": null,
+          "expression": null,
+          "gestures": null,
+          "props": null
+        },
+        "scene": {
+          "location": null,
+          "background": null,
+          "aesthetic": null,
+          "lighting": null
+        },
+        "visual_details": {
+          "trend": null,
+          "hashtags": null,
+          "text_overlay": null,
+          "filter": null
+        },
+        "cinematography": {
+          "lighting": "ring light catchlights, soft glow",
+          "tone": "authentic, relatable, energetic"
+        },
+        "audio_track": {
+          "trending_sound": null,
+          "original_audio": null,
+          "text_overlay": null,
+          "voiceover": null
+        },
+        "color_palette": "bright, saturated, Instagram aesthetic",
+        "dialogue": {
+          "character": null,
+          "line": null,
+          "call_to_action": null,
+          "subtitles": true
+        },
+        "performance": {
+          "mouth_shape_intensity": 0.9,
+          "eye_contact_ratio": 0.95
+        },
+        "duration_sec": 3,
+        "aspect_ratio": "9:16"
+      }]
+    }
+  },
+  podcast: {
+    name: "Podcast Production",
+    template_data: {
+      "character_name": null,
+      "character_profile": {
+        "host_name": null,
+        "show_title": null,
+        "genre": null,
+        "episode": null,
+        "guest": null
+      },
+      "global_style": {
+        "camera": "multi-cam setup, static angles, professional lighting",
+        "color_grade": "warm, conversational, studio tones",
+        "lighting": "three-point lighting, soft key, rim lighting",
+        "outfit": "business casual, microphone visible",
+        "max_clip_duration_sec": 180,
+        "aspect_ratio": "16:9",
+        "mouth_shape_intensity": 0.8,
+        "eye_contact_ratio": 0.85,
+        "audio_defaults": {
+          "format": "wav",
+          "sample_rate_hz": 48e3,
+          "channels": 2,
+          "style": "podcast quality, clean speech, background music"
+        }
+      },
+      "clips": [{
+        "id": null,
+        "shot": {
+          "composition": "medium shot, eye-level, rule of thirds",
+          "camera_motion": "static, subtle breathing",
+          "frame_rate": "30 fps",
+          "multiple_angles": ["wide", "medium", "close-up"]
+        },
+        "subject": {
+          "description": null,
+          "microphone": null,
+          "headphones": null,
+          "setup": null
+        },
+        "scene": {
+          "location": null,
+          "studio": null,
+          "acoustics": null,
+          "branding": null
+        },
+        "visual_details": {
+          "gestures": null,
+          "reactions": null,
+          "notes": null,
+          "equipment": null
+        },
+        "cinematography": {
+          "lighting": "key light, fill light, back light",
+          "tone": "intimate, conversational, professional"
+        },
+        "audio_track": {
+          "conversation": null,
+          "intro_music": null,
+          "outro_music": null,
+          "ads": null
+        },
+        "color_palette": "warm neutrals, professional blues, soft whites",
+        "dialogue": {
+          "character": null,
+          "line": null,
+          "topic": null,
+          "subtitles": true
+        },
+        "performance": {
+          "mouth_shape_intensity": 0.8,
+          "eye_contact_ratio": 0.85
+        },
+        "duration_sec": 180,
+        "aspect_ratio": "16:9"
+      }]
+    }
+  },
+  enhanced_drama: {
+    name: "Cinematic Dialogue",
+    template_data: {
+      "character_name": null,
+      "character_profile": {
+        "actor_name": null,
+        "role": null,
+        "backstory": null,
+        "motivation": null,
+        "conflict": null,
+        "emotional_state": null
+      },
+      "global_style": {
+        "camera": "cinematic close-ups, Steadicam, dolly shots",
+        "color_grade": "filmic, dramatic contrast, warm skin tones",
+        "lighting": "cinematic lighting, motivated sources, practicals",
+        "outfit": "character wardrobe, period appropriate",
+        "max_clip_duration_sec": 45,
+        "aspect_ratio": "2.39:1",
+        "mouth_shape_intensity": 0.95,
+        "eye_contact_ratio": 0.9,
+        "audio_defaults": {
+          "format": "wav",
+          "sample_rate_hz": 48e3,
+          "channels": 2,
+          "style": "cinematic dialogue, emotional score, subtle ambience"
+        }
+      },
+      "clips": [{
+        "id": null,
+        "shot": {
+          "composition": "extreme close-up, 85mm lens, shallow DOF",
+          "camera_motion": "slow push-in, emotional dolly",
+          "frame_rate": "24 fps",
+          "cinematic": true
+        },
+        "subject": {
+          "description": null,
+          "performance": null,
+          "blocking": null,
+          "props": null
+        },
+        "scene": {
+          "location": null,
+          "set": null,
+          "time": null,
+          "atmosphere": null
+        },
+        "visual_details": {
+          "performance": null,
+          "tears": null,
+          "microexpressions": null,
+          "subtext": null
+        },
+        "cinematography": {
+          "lighting": "key light, fill light, back light",
+          "tone": "dramatic, emotional, cinematic"
+        },
+        "audio_track": {
+          "dialogue": null,
+          "score": null,
+          "ambience": null,
+          "foley": null
+        },
+        "color_palette": "cinematic warm, deep shadows, golden highlights",
+        "dialogue": {
+          "character": null,
+          "line": null,
+          "delivery": null,
+          "subtext": null,
+          "subtitles": true
+        },
+        "performance": {
+          "mouth_shape_intensity": 0.95,
+          "eye_contact_ratio": 0.9
+        },
+        "duration_sec": 45,
+        "aspect_ratio": "2.39:1"
+      }]
+    }
   }
 };
 const initialInspirations = {
@@ -218,6 +534,33 @@ const initialInspirations = {
     "Courtroom final statement"
   ]
 };
+const newInitialInspirations = {
+  ...initialInspirations,
+  architecture: [
+    "Futuristic eco-city with vertical gardens",
+    "Brutalist concrete cathedral with light shafts",
+    "Minimalist Japanese tea house with tatami floors",
+    "Post-apocalyptic brutalist fortress"
+  ],
+  ugc_content: [
+    "GRWM morning routine with products",
+    "Story time about worst date ever",
+    "POV you're the main character montage",
+    "Rate my outfit 1-10 in comments"
+  ],
+  podcast: [
+    "True crime deep dive on mysterious disappearances",
+    "Tech startup founder origin story",
+    "Mental health and wellness discussion",
+    "Comedy roast of historical figures"
+  ],
+  enhanced_drama: [
+    "Oscar-worthy monologue about lost love",
+    "Courtroom closing argument that changes everything",
+    "Death scene with final words of wisdom",
+    "Reunion after 20 years apart"
+  ]
+};
 function App() {
   const [currentTemplateType, setCurrentTemplateType] = useState("rap");
   const [ideaInput, setIdeaInput] = useState("");
@@ -231,25 +574,31 @@ function App() {
   useEffect(() => {
     const populateInitialData = async () => {
       const existingTemplates = await room.collection("template_v1").getList();
-      if (existingTemplates.length === 0) {
-        console.log("Populating initial templates...");
-        for (const key in initialTemplates) {
+      const allTemplates = { ...initialTemplates, ...initialTemplates };
+      for (const key in allTemplates) {
+        const exists = existingTemplates.find((t) => t.id === key);
+        if (!exists) {
+          console.log(`Adding template: ${key}`);
           await room.collection("template_v1").upsert({
             id: key,
-            name: initialTemplates[key].name,
-            template_data: initialTemplates[key].template_data
+            name: allTemplates[key].name,
+            template_data: allTemplates[key].template_data
           });
         }
       }
       const existingInspirations = await room.collection("inspiration_v1").getList();
-      if (existingInspirations.length === 0) {
-        console.log("Populating initial inspirations...");
-        for (const type in initialInspirations) {
-          for (const idea of initialInspirations[type]) {
-            await room.collection("inspiration_v1").create({
-              template_type: type,
-              idea_text: idea
-            });
+      const allInspirations = { ...initialInspirations, ...newInitialInspirations };
+      for (const type in allInspirations) {
+        const typeExists = existingInspirations.filter((i) => i.template_type === type);
+        if (typeExists.length < allInspirations[type].length) {
+          for (const idea of allInspirations[type]) {
+            const ideaExists = typeExists.find((i) => i.idea_text === idea);
+            if (!ideaExists) {
+              await room.collection("inspiration_v1").create({
+                template_type: type,
+                idea_text: idea
+              });
+            }
           }
         }
       }
@@ -314,6 +663,26 @@ function App() {
         filled.clips[0].id = `${idea.replace(/\s+/g, "")}Scene`;
         filled.clips[0].dialogue.line = idea;
         filled.clips[0].scene.location = ["bedroom", "hospital", "courtroom", "living room"][Math.floor(Math.random() * 4)];
+        break;
+      case "architecture":
+        filled.character_profile.architect_name = `${idea.split(" ")[0]} Architect`;
+        filled.clips[0].id = `${idea.replace(/\s+/g, "")}Architecture`;
+        filled.clips[0].scene.location = idea.includes("city") ? "futuristic cityscape" : "brutalist cathedral";
+        break;
+      case "ugc_content":
+        filled.character_profile.creator_name = `${idea.split(" ")[0]} Content Creator`;
+        filled.clips[0].id = `${idea.replace(/\s+/g, "")}UGC`;
+        filled.clips[0].scene.location = idea.includes("city") ? "urban street" : "cozy living room";
+        break;
+      case "podcast":
+        filled.character_profile.host_name = `${idea.split(" ")[0]} Host`;
+        filled.clips[0].id = `${idea.replace(/\s+/g, "")}Podcast`;
+        filled.clips[0].scene.location = idea.includes("crime") ? "investigation room" : "studio set";
+        break;
+      case "enhanced_drama":
+        filled.character_profile.actor_name = `${idea.split(" ")[0]} Actor`;
+        filled.clips[0].id = `${idea.replace(/\s+/g, "")}Drama`;
+        filled.clips[0].scene.location = idea.includes("court") ? "courtroom" : "intimate setting";
         break;
       default:
         filled.clips[0].id = `${idea.replace(/\s+/g, "")}Clip`;
@@ -420,7 +789,7 @@ function App() {
       color: "#00f5ff"
     }, children: "Loading templates..." }, void 0, false, {
       fileName: "<stdin>",
-      lineNumber: 374,
+      lineNumber: 746,
       columnNumber: 13
     }, this);
   }
@@ -428,24 +797,24 @@ function App() {
     /* @__PURE__ */ jsxDEV("header", { className: "header", children: [
       /* @__PURE__ */ jsxDEV("h1", { className: "glitch", "data-text": "VEO-3 PROMPT GENERATOR", children: "VEO-3 PROMPT GENERATOR" }, void 0, false, {
         fileName: "<stdin>",
-        lineNumber: 391,
+        lineNumber: 763,
         columnNumber: 17
       }, this),
       /* @__PURE__ */ jsxDEV("p", { className: "subtitle", children: "Create stunning AI video prompts with vaporwave aesthetics" }, void 0, false, {
         fileName: "<stdin>",
-        lineNumber: 392,
+        lineNumber: 764,
         columnNumber: 17
       }, this)
     ] }, void 0, true, {
       fileName: "<stdin>",
-      lineNumber: 390,
+      lineNumber: 762,
       columnNumber: 13
     }, this),
     /* @__PURE__ */ jsxDEV("div", { className: "main-content", children: [
       /* @__PURE__ */ jsxDEV("div", { className: "template-selector", children: [
         /* @__PURE__ */ jsxDEV("h2", { children: "Select Template" }, void 0, false, {
           fileName: "<stdin>",
-          lineNumber: 397,
+          lineNumber: 769,
           columnNumber: 21
         }, this),
         /* @__PURE__ */ jsxDEV("div", { className: "template-grid", children: templatesData?.map((template) => /* @__PURE__ */ jsxDEV(
@@ -459,15 +828,19 @@ function App() {
                 template.id === "fantasy" && "\u{1F409}",
                 template.id === "liminality" && "\u{1F300}",
                 template.id === "cars" && "\u{1F3CE}\uFE0F",
-                template.id === "drama" && "\u{1F3AD}"
+                template.id === "drama" && "\u{1F3AD}",
+                template.id === "architecture" && "\u{1F3D7}\uFE0F",
+                template.id === "ugc_content" && "\u{1F4F1}",
+                template.id === "podcast" && "\u{1F399}\uFE0F",
+                template.id === "enhanced_drama" && "\u{1F3AC}"
               ] }, void 0, true, {
                 fileName: "<stdin>",
-                lineNumber: 405,
+                lineNumber: 777,
                 columnNumber: 33
               }, this),
               /* @__PURE__ */ jsxDEV("span", { children: template.name }, void 0, false, {
                 fileName: "<stdin>",
-                lineNumber: 412,
+                lineNumber: 788,
                 columnNumber: 33
               }, this)
             ]
@@ -476,18 +849,18 @@ function App() {
           true,
           {
             fileName: "<stdin>",
-            lineNumber: 400,
+            lineNumber: 772,
             columnNumber: 29
           },
           this
         )) }, void 0, false, {
           fileName: "<stdin>",
-          lineNumber: 398,
+          lineNumber: 770,
           columnNumber: 21
         }, this)
       ] }, void 0, true, {
         fileName: "<stdin>",
-        lineNumber: 396,
+        lineNumber: 768,
         columnNumber: 17
       }, this),
       /* @__PURE__ */ jsxDEV("div", { className: "generator-panel", children: [
@@ -496,12 +869,12 @@ function App() {
             "Your Idea ",
             /* @__PURE__ */ jsxDEV("span", { className: "neon", children: "\u2728" }, void 0, false, {
               fileName: "<stdin>",
-              lineNumber: 420,
+              lineNumber: 796,
               columnNumber: 39
             }, this)
           ] }, void 0, true, {
             fileName: "<stdin>",
-            lineNumber: 420,
+            lineNumber: 796,
             columnNumber: 25
           }, this),
           /* @__PURE__ */ jsxDEV(
@@ -517,32 +890,32 @@ function App() {
             false,
             {
               fileName: "<stdin>",
-              lineNumber: 421,
+              lineNumber: 797,
               columnNumber: 25
             },
             this
           ),
           /* @__PURE__ */ jsxDEV("button", { id: "generateBtn", className: "neon-btn", onClick: generatePrompt, children: /* @__PURE__ */ jsxDEV("span", { children: "GENERATE PROMPT" }, void 0, false, {
             fileName: "<stdin>",
-            lineNumber: 429,
+            lineNumber: 805,
             columnNumber: 29
           }, this) }, void 0, false, {
             fileName: "<stdin>",
-            lineNumber: 428,
+            lineNumber: 804,
             columnNumber: 25
           }, this),
           /* @__PURE__ */ jsxDEV("button", { id: "inspireBtn", className: "inspire-btn", onClick: inspireMe, children: /* @__PURE__ */ jsxDEV("span", { children: "\u{1F3B2} INSPIRE ME" }, void 0, false, {
             fileName: "<stdin>",
-            lineNumber: 432,
+            lineNumber: 808,
             columnNumber: 29
           }, this) }, void 0, false, {
             fileName: "<stdin>",
-            lineNumber: 431,
+            lineNumber: 807,
             columnNumber: 25
           }, this)
         ] }, void 0, true, {
           fileName: "<stdin>",
-          lineNumber: 419,
+          lineNumber: 795,
           columnNumber: 21
         }, this),
         /* @__PURE__ */ jsxDEV("div", { className: "output-section", children: [
@@ -550,37 +923,37 @@ function App() {
             "Generated Prompt ",
             /* @__PURE__ */ jsxDEV("span", { className: "neon", children: "\u{1F4CB}" }, void 0, false, {
               fileName: "<stdin>",
-              lineNumber: 437,
+              lineNumber: 813,
               columnNumber: 46
             }, this)
           ] }, void 0, true, {
             fileName: "<stdin>",
-            lineNumber: 437,
+            lineNumber: 813,
             columnNumber: 25
           }, this),
           /* @__PURE__ */ jsxDEV("div", { className: "output-container", children: [
             /* @__PURE__ */ jsxDEV("pre", { id: "outputPrompt", children: outputPromptText }, void 0, false, {
               fileName: "<stdin>",
-              lineNumber: 439,
+              lineNumber: 815,
               columnNumber: 29
             }, this),
             showCopyBtn && /* @__PURE__ */ jsxDEV("button", { id: "copyBtn", className: "copy-btn", onClick: copyToClipboard, children: /* @__PURE__ */ jsxDEV("span", { children: "COPY TO CLIPBOARD" }, void 0, false, {
               fileName: "<stdin>",
-              lineNumber: 442,
+              lineNumber: 818,
               columnNumber: 37
             }, this) }, void 0, false, {
               fileName: "<stdin>",
-              lineNumber: 441,
+              lineNumber: 817,
               columnNumber: 33
             }, this)
           ] }, void 0, true, {
             fileName: "<stdin>",
-            lineNumber: 438,
+            lineNumber: 814,
             columnNumber: 25
           }, this)
         ] }, void 0, true, {
           fileName: "<stdin>",
-          lineNumber: 436,
+          lineNumber: 812,
           columnNumber: 21
         }, this),
         /* @__PURE__ */ jsxDEV("div", { className: "input-section", style: { marginTop: "2rem" }, children: [
@@ -588,12 +961,12 @@ function App() {
             "Add New Inspiration ",
             /* @__PURE__ */ jsxDEV("span", { className: "neon", children: "\u{1F4A1}" }, void 0, false, {
               fileName: "<stdin>",
-              lineNumber: 450,
+              lineNumber: 826,
               columnNumber: 49
             }, this)
           ] }, void 0, true, {
             fileName: "<stdin>",
-            lineNumber: 450,
+            lineNumber: 826,
             columnNumber: 25
           }, this),
           /* @__PURE__ */ jsxDEV(
@@ -608,53 +981,53 @@ function App() {
             false,
             {
               fileName: "<stdin>",
-              lineNumber: 451,
+              lineNumber: 827,
               columnNumber: 25
             },
             this
           ),
           /* @__PURE__ */ jsxDEV("button", { className: "neon-btn", style: { background: "linear-gradient(45deg, #00f5ff, #8b00ff)" }, onClick: addInspiration, children: /* @__PURE__ */ jsxDEV("span", { children: "ADD INSPIRATION" }, void 0, false, {
             fileName: "<stdin>",
-            lineNumber: 458,
+            lineNumber: 834,
             columnNumber: 29
           }, this) }, void 0, false, {
             fileName: "<stdin>",
-            lineNumber: 457,
+            lineNumber: 833,
             columnNumber: 25
           }, this)
         ] }, void 0, true, {
           fileName: "<stdin>",
-          lineNumber: 449,
+          lineNumber: 825,
           columnNumber: 21
         }, this)
       ] }, void 0, true, {
         fileName: "<stdin>",
-        lineNumber: 418,
+        lineNumber: 794,
         columnNumber: 17
       }, this)
     ] }, void 0, true, {
       fileName: "<stdin>",
-      lineNumber: 395,
+      lineNumber: 767,
       columnNumber: 13
     }, this),
     /* @__PURE__ */ jsxDEV("div", { className: "footer", children: /* @__PURE__ */ jsxDEV("p", { children: "Powered by vaporwave dreams and neon nights \u2728" }, void 0, false, {
       fileName: "<stdin>",
-      lineNumber: 465,
+      lineNumber: 841,
       columnNumber: 17
     }, this) }, void 0, false, {
       fileName: "<stdin>",
-      lineNumber: 464,
+      lineNumber: 840,
       columnNumber: 13
     }, this)
   ] }, void 0, true, {
     fileName: "<stdin>",
-    lineNumber: 389,
+    lineNumber: 761,
     columnNumber: 9
   }, this);
 }
 const root = createRoot(document.getElementById("root"));
 root.render(/* @__PURE__ */ jsxDEV(App, {}, void 0, false, {
   fileName: "<stdin>",
-  lineNumber: 472,
+  lineNumber: 848,
   columnNumber: 13
 }));
